@@ -3,10 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>Motion Pro Samples</title>
 <link rel="stylesheet" href="src/motion.css">
 </head>
 <body>
+<div class="scroll-progress" aria-hidden="true"></div>
 <main class="demo" style="max-width:1180px">
   <header class="demo-head">
     <p class="eyebrow">Motion Pro</p>
@@ -41,7 +43,7 @@
 <a class="card hover-card" href="examples/22-flip-hang-grid/index.html" style="text-decoration:none"><p class="eyebrow">22</p><h2>FLIP Morph Hang to Grid</h2><p>Image and badge fly as one clone unit on one timing with no stagger.</p></a></div></section>
 </main>
 <script>
-document.getElementById("theme").onclick=function(){var root=document.documentElement;root.dataset.theme=root.dataset.theme==="dark"?"":"dark"};
+document.getElementById("theme").onclick=function(){var root=document.documentElement;var dark=root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;root.dataset.theme=dark?"light":"dark"};
 </script>
 </body>
 </html>

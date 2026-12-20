@@ -3,6 +3,8 @@
 A general-purpose web motion system, packaged as 30
 runnable samples plus reusable CSS and JavaScript modules.
 
+Live demo: https://abixel-stars.github.io/Motion-pro/
+
 Open `index.html` in a browser to run every sample. No build step and no
 dependency are required.
 
@@ -85,3 +87,12 @@ does not leave a stuck background behind.
 ## License
 
 MIT. See `LICENSE`.
+
+## Modern web APIs
+
+Samples prefer native platform APIs, checked against Modern Web Guidance:
+cross-document and same-document View Transitions with a FLIP fallback,
+scroll-driven animations for progress and back-to-top, native dialog with
+light dismiss plus starting-style entry and exit, color-scheme with
+light-dark tokens, container queries, and reduced-motion gates on every
+non-essential motion.

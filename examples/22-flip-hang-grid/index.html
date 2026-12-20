@@ -3,26 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>22 FLIP Morph Hang to Grid | Motion Pro</title>
 <link rel="stylesheet" href="../../src/motion.css">
 </head>
 <body>
 <main class="demo">
   <header class="demo-head">
-    <p class="eyebrow">Hanging cards · Motion 22 of 35</p>
+    <p class="eyebrow">Hanging cards · Motion 22 of 30</p>
     <h1>FLIP Morph Hang to Grid</h1>
     <p>Image and badge fly as one clone unit on one timing with no stagger.</p>
     <p><a href="../../index.html">Back to all samples</a></p>
   </header>
   <section class="stage" aria-label="FLIP Morph Hang to Grid demo">
-<div id="flipStage" style="position:relative;min-height:380px"><div class="flip-grid" id="fromGrid"><div class="flip-slot" data-name="Living World">Living World</div><div class="flip-slot" data-name="Puzzle Cam">Puzzle Cam</div></div><div class="flip-grid" id="toGrid" hidden style="grid-template-columns:1fr"><div class="flip-slot" data-name="Living World" style="height:150px">Living World</div><div class="flip-slot" data-name="Puzzle Cam" style="height:150px">Puzzle Cam</div></div></div>
+<div id="flipStage" style="position:relative;min-height:380px"><div class="flip-grid" id="fromGrid"><div class="flip-slot" data-name="Living World" style="view-transition-name:card-living">Living World</div><div class="flip-slot" data-name="Puzzle Cam" style="view-transition-name:card-puzzle">Puzzle Cam</div></div><div class="flip-grid" id="toGrid" hidden style="grid-template-columns:1fr"><div class="flip-slot" data-name="Living World" style="height:150px;view-transition-name:card-living">Living World</div><div class="flip-slot" data-name="Puzzle Cam" style="height:150px;view-transition-name:card-puzzle">Puzzle Cam</div></div></div>
   </section>
   <div class="controls"><button class="btn" id="morph">Morph layout</button></div>
 </main>
 <script src="../../src/motion.js"></script>
 <script src="../../src/flip.js"></script>
 <script>
-var stage=document.getElementById("flipStage"),from=document.getElementById("fromGrid"),to=document.getElementById("toGrid"),grid=false;document.getElementById("morph").onclick=function(){var source=grid?to:from,target=grid?from:to;var flights=Array.from(source.children).map(function(slot,i){var made=MotionProFlip.makeClone(slot,stage);return{made:made,target:target.children[i]}});source.hidden=true;target.hidden=false;flights.forEach(function(item){var rect=item.target.getBoundingClientRect(),stageRect=stage.getBoundingClientRect();item.target.style.visibility="hidden";MotionProFlip.flyClone(item.made.clone,item.made.rect,{left:rect.left-stageRect.left,top:rect.top-stageRect.top,width:rect.width,height:rect.height},560,0,function(){item.target.style.visibility=""},{rotFrom:grid?0:3,rotTo:grid?3:0})});grid=!grid};
+var stage=document.getElementById("flipStage"),from=document.getElementById("fromGrid"),to=document.getElementById("toGrid"),grid=false;document.getElementById("morph").onclick=function(){var source=grid?to:from,target=grid?from:to;if(document.startViewTransition&&!MotionPro.reduced){document.startViewTransition(function(){source.hidden=true;target.hidden=false});grid=!grid;return}var flights=Array.from(source.children).map(function(slot,i){var made=MotionProFlip.makeClone(slot,stage);return{made:made,target:target.children[i]}});source.hidden=true;target.hidden=false;flights.forEach(function(item){var rect=item.target.getBoundingClientRect(),stageRect=stage.getBoundingClientRect();item.target.style.visibility="hidden";MotionProFlip.flyClone(item.made.clone,item.made.rect,{left:rect.left-stageRect.left,top:rect.top-stageRect.top,width:rect.width,height:rect.height},560,0,function(){item.target.style.visibility=""},{rotFrom:grid?0:3,rotTo:grid?3:0})});grid=!grid};
 </script>
 </body>
 </html>

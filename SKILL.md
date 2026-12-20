@@ -17,7 +17,7 @@ shared implementation lives under `src/`.
 
 ## Start here
 
-1. Open `index.html` to run all 30 samples.
+1. Open https://abixel-stars.github.io/Motion-pro/ or `index.html` to run all 30 samples.
 2. Copy `src/motion.css` for tokens, keyframes, materials, and demo surfaces.
 3. Load `src/motion.js` for preloader, wipes, menu morph, particles,
    reticle, and back-to-top helpers.
@@ -106,3 +106,12 @@ instant back-to-top.
 Run each sample on a phone-sized viewport and a desktop viewport. Check tap
 targets, hover sticking, drag versus scroll, and back hanging cards.
 A server probe alone is not proof.
+
+## Modern web APIs
+
+Samples prefer native platform APIs, checked against Modern Web Guidance:
+cross-document and same-document View Transitions with a FLIP fallback,
+scroll-driven animations for progress and back-to-top, native dialog with
+light dismiss plus starting-style entry and exit, color-scheme with
+light-dark tokens, container queries, and reduced-motion gates on every
+non-essential motion.
