@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>27 Skill Card Stagger | Portfolio Motion</title>
+<link rel="stylesheet" href="../../src/motion.css">
+</head>
+<body>
+<main class="demo">
+  <header class="demo-head">
+    <p class="eyebrow">Entrances · Motion 27 of 35</p>
+    <h1>Skill Card Stagger</h1>
+    <p>Skill cards use the shared page entrance with a 55 ms stagger.</p>
+    <p><a href="../../index.html">Back to all samples</a></p>
+  </header>
+  <section class="stage" aria-label="Skill Card Stagger demo">
+<div class="grid" id="skills"><article class="card skill-card skill-stagger" style="--i:0"><h2>JavaScript</h2></article><article class="card skill-card skill-stagger" style="--i:1"><h2>Three.js</h2></article><article class="card skill-card skill-stagger" style="--i:2"><h2>Blender</h2></article><article class="card skill-card skill-stagger" style="--i:3"><h2>Motion</h2></article></div>
+  </section>
+  <div class="controls"><button class="btn" id="replay">Replay skills</button></div>
+</main>
+<script src="../../src/motion.js"></script>
+<script>
+document.getElementById("replay").onclick=function(){document.querySelectorAll(".skill-stagger").forEach(function(el){PortfolioMotion.restart(el)})};
+</script>
+</body>
+</html>

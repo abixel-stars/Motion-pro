@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>23 Grid Flip-In Stagger | Portfolio Motion</title>
+<link rel="stylesheet" href="../../src/motion.css">
+</head>
+<body>
+<main class="demo">
+  <header class="demo-head">
+    <p class="eyebrow">Entrances · Motion 23 of 35</p>
+    <h1>Grid Flip-In Stagger</h1>
+    <p>Grid cards flip in from 34 px below with rotateX and a 70 ms stagger.</p>
+    <p><a href="../../index.html">Back to all samples</a></p>
+  </header>
+  <section class="stage" aria-label="Grid Flip-In Stagger demo">
+<div class="flip-grid" id="grid"><div class="flip-slot flip-in" style="--i:0">Living World</div><div class="flip-slot flip-in" style="--i:1">Puzzle Cam</div><div class="flip-slot flip-in" style="--i:2">Scope Hunter</div><div class="flip-slot flip-in" style="--i:3">my-girl</div></div>
+  </section>
+  <div class="controls"><button class="btn" id="replay">Replay grid</button></div>
+</main>
+<script src="../../src/motion.js"></script>
+<script>
+document.getElementById("replay").onclick=function(){document.querySelectorAll(".flip-in").forEach(function(el){PortfolioMotion.restart(el)})};
+</script>
+</body>
+</html>

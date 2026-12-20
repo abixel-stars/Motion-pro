@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>25 Modal Rise | Portfolio Motion</title>
+<link rel="stylesheet" href="../../src/motion.css">
+</head>
+<body>
+<main class="demo">
+  <header class="demo-head">
+    <p class="eyebrow">Transitions · Motion 25 of 35</p>
+    <h1>Modal Rise</h1>
+    <p>A liquid glass card rises 30 px, scales from .97, and sharpens over a blurred backdrop.</p>
+    <p><a href="../../index.html">Back to all samples</a></p>
+  </header>
+  <section class="stage" aria-label="Modal Rise demo">
+<div class="card"><h2>Open the modal</h2><p>Backdrop click, close button, and Escape dismiss it.</p></div><div class="modal-backdrop" id="backdrop"><div class="modal-card liquid"><h2>Modal title</h2><p>One entrance, no exit animation in the current build.</p><button class="btn" id="close">Close</button></div></div>
+  </section>
+  <div class="controls"><button class="btn" id="open">Open modal</button></div>
+</main>
+<script src="../../src/motion.js"></script>
+<script>
+var backdrop=document.getElementById("backdrop");function close(){backdrop.classList.remove("open")}document.getElementById("open").onclick=function(){backdrop.classList.add("open")};document.getElementById("close").onclick=close;backdrop.onclick=function(event){if(event.target===backdrop)close()};document.addEventListener("keydown",function(event){if(event.key==="Escape")close()});
+</script>
+</body>
+</html>

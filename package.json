@@ -1,0 +1,11 @@
+{
+  "name": "portfolio-motion",
+  "version": "1.0.0",
+  "description": "Thirty-five runnable motion samples and reusable modules from the portfolio-abi website.",
+  "main": "src/motion.js",
+  "license": "MIT",
+  "author": "abixel-stars",
+  "scripts": {
+    "check": "node --check src/motion.js && node --check src/flip.js && node --check src/hanging.js && node --check src/robot.js"
+  }
+}

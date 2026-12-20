@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>20 Card Hover Spring and Info Swap | Portfolio Motion</title>
+<link rel="stylesheet" href="../../src/motion.css">
+</head>
+<body>
+<main class="demo">
+  <header class="demo-head">
+    <p class="eyebrow">Hanging cards · Motion 20 of 35</p>
+    <h1>Card Hover Spring and Info Swap</h1>
+    <p>Hover springs rotateX toward 13.5 degrees with overshoot while the info panel swaps in 180 ms.</p>
+    <p><a href="../../index.html">Back to all samples</a></p>
+  </header>
+  <section class="stage" aria-label="Card Hover Spring and Info Swap demo">
+<div style="display:grid;grid-template-columns:minmax(180px,1fr) 2fr;gap:20px"><aside class="card" id="info"><p class="eyebrow">Project</p><h2 id="infoTitle">Living World</h2><p id="infoText">Hover a hanging card.</p></aside><div class="hang-stage" id="hang" tabindex="0" style="min-height:420px"><div class="rope"></div><article class="hang-card" tabindex="0"><div class="swing"><span class="peg"></span><div class="pic">Living World</div></div></article>
+<article class="hang-card" tabindex="0"><div class="swing"><span class="peg"></span><div class="pic">Puzzle Cam</div></div></article>
+<article class="hang-card" tabindex="0"><div class="swing"><span class="peg"></span><div class="pic">Scope Hunter</div></div></article>
+<article class="hang-card" tabindex="0"><div class="swing"><span class="peg"></span><div class="pic">my-girl</div></div></article>
+<article class="hang-card" tabindex="0"><div class="swing"><span class="peg"></span><div class="pic">Valentine Day</div></div></article></div></div>
+  </section>
+  <div class="controls"></div>
+</main>
+<script src="../../src/motion.js"></script>
+<script src="../../src/hanging.js"></script>
+<script>
+var names=["Living World","Puzzle Cam","Scope Hunter","my-girl","Valentine Day"];PortfolioHanging.createHanging(document.getElementById("hang"),Array.from(document.querySelectorAll(".hang-card")),{onFocus:function(i){var info=document.getElementById("info");document.getElementById("infoTitle").textContent=names[i];info.classList.remove("info-swap");void info.offsetWidth;info.classList.add("info-swap")}});
+</script>
+</body>
+</html>

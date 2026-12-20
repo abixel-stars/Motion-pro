@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10 Bio Blur Clear | Portfolio Motion</title>
+<link rel="stylesheet" href="../../src/motion.css">
+</head>
+<body>
+<main class="demo">
+  <header class="demo-head">
+    <p class="eyebrow">Entrances · Motion 10 of 35</p>
+    <h1>Bio Blur Clear</h1>
+    <p>Paragraphs clear one by one at a reading pace.</p>
+    <p><a href="../../index.html">Back to all samples</a></p>
+  </header>
+  <section class="stage" aria-label="Bio Blur Clear demo">
+<div class="bio" id="bio"><p style="font-size:1.35rem">Saya fokus belajar AI dan membangun web yang terasa hidup.</p><p style="font-size:1.35rem">Setiap proyek adalah tempat menguji motion, struktur, dan detail kecil.</p><p style="font-size:1.35rem">Targetnya sederhana: cepat, jelas, dan enak dipakai di HP.</p></div>
+  </section>
+  <div class="controls"><button class="btn" id="replay">Replay</button></div>
+</main>
+<script src="../../src/motion.js"></script>
+<script>
+function run(){var items=document.querySelectorAll("#bio p");items.forEach(function(p){p.classList.remove("clear")});items.forEach(function(p,i){setTimeout(function(){p.classList.add("clear")},PortfolioMotion.reduced?0:520+i*260)})}document.getElementById("replay").onclick=run;run();
+</script>
+</body>
+</html>

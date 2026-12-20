@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>05 Hero Word Blur Stagger | Portfolio Motion</title>
+<link rel="stylesheet" href="../../src/motion.css">
+</head>
+<body>
+<main class="demo">
+  <header class="demo-head">
+    <p class="eyebrow">Entrances · Motion 05 of 35</p>
+    <h1>Hero Word Blur Stagger</h1>
+    <p>Each hero word rises 16 px and sharpens from a 12 px blur with a 70 ms stagger.</p>
+    <p><a href="../../index.html">Back to all samples</a></p>
+  </header>
+  <section class="stage" aria-label="Hero Word Blur Stagger demo">
+<h2 style="font-size:clamp(3rem,10vw,6.5rem);line-height:.92;letter-spacing:-.06em;margin:40px 0"><span class="word">Muhamad</span> <span class="word">Abi</span><br><span class="word">Sabillah</span></h2><p>Web Developer</p>
+  </section>
+  <div class="controls"><button class="btn" id="replay">Replay</button></div>
+</main>
+<script src="../../src/motion.js"></script>
+<script>
+function run(){PortfolioMotion.staggerWords(document.querySelector(".stage"),180)}document.getElementById("replay").onclick=run;run();
+</script>
+</body>
+</html>

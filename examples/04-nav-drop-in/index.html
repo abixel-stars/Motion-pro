@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>04 Nav Drop-In | Portfolio Motion</title>
+<link rel="stylesheet" href="../../src/motion.css">
+</head>
+<body>
+<main class="demo">
+  <header class="demo-head">
+    <p class="eyebrow">Entrances · Motion 04 of 35</p>
+    <h1>Nav Drop-In</h1>
+    <p>The pill navigation drops in after preload and hides while the menu opens.</p>
+    <p><a href="../../index.html">Back to all samples</a></p>
+  </header>
+  <section class="stage" aria-label="Nav Drop-In demo">
+<nav class="nav-pill liquid"><strong>MA</strong><span>Beranda</span><span>Proyek</span><span>Kontak</span></nav><div style="height:120px"></div><div class="card"><h2>Hero content</h2><p>Toggle the preloading state to replay the drop.</p></div>
+  </section>
+  <div class="controls"><button class="btn" id="toggle">Toggle nav</button></div>
+</main>
+<script src="../../src/motion.js"></script>
+<script>
+document.body.classList.add("preloading");setTimeout(function(){document.body.classList.remove("preloading")},500);document.getElementById("toggle").onclick=function(){document.body.classList.toggle("preloading")};
+</script>
+</body>
+</html>
