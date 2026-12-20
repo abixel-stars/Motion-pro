@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>09 Hanging Shapes | Motion Pro</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="demo">
+  <header class="demo-head">
+    <p class="eyebrow">Hanging shapes · Motion 09 of 16</p>
+    <h1>Hanging Shapes</h1>
+    <p>One complete system: 3D rope layout, inertia and wrap loop, pendulum and idle sway, hover spring, and info swap.</p>
+    <p><a href="../../index.html">Back to all samples</a></p>
+  </header>
+  <section class="stage" aria-label="Hanging Shapes demo">
+<div class="hang-layout"><aside class="plain-block" id="info"><p class="eyebrow">Shape</p><h2 id="infoTitle">Alpha</h2><p id="infoText">Drag, scroll, use arrow keys, or hover a shape.</p></aside><div class="hang-stage" id="hang" tabindex="0" style="min-height:420px"><div class="rope"></div><article class="hang-shape" tabindex="0"><div class="swing"><span class="peg"></span><div class="pic">Alpha</div></div></article>
+<article class="hang-shape" tabindex="0"><div class="swing"><span class="peg"></span><div class="pic">Beta</div></div></article>
+<article class="hang-shape" tabindex="0"><div class="swing"><span class="peg"></span><div class="pic">Gamma</div></div></article>
+<article class="hang-shape" tabindex="0"><div class="swing"><span class="peg"></span><div class="pic">Delta</div></div></article>
+<article class="hang-shape" tabindex="0"><div class="swing"><span class="peg"></span><div class="pic">Epsilon</div></div></article></div></div>
+  </section>
+  <div class="spec" aria-label="Motion specification"><span>Drag / wheel / keys</span><span>Pendulum spring</span><span>Hover rotateX 13.5 deg</span></div>
+  <div class="controls"><button class="btn" id="prev">Previous</button><button class="btn" id="next">Next</button></div>
+</main>
+<script src="animation.js"></script>
+<script>
+var names=["Alpha","Beta","Gamma","Delta","Epsilon"];var hang=MotionProHanging.createHanging(document.getElementById("hang"),Array.from(document.querySelectorAll(".hang-shape")),{onFocus:function(i){var info=document.getElementById("info");document.getElementById("infoTitle").textContent=names[i];info.classList.remove("info-swap");void info.offsetWidth;info.classList.add("info-swap")}});document.getElementById("next").onclick=hang.next;document.getElementById("prev").onclick=hang.previous;
+</script>
+</body>
+</html>

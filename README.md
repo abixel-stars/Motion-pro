@@ -8,6 +8,11 @@ Live demo: https://abixel-stars.github.io/Motion-pro/
 Open `index.html` in a browser to run every sample. No build step and no
 dependency are required.
 
+## Motion only
+
+Samples use plain shapes, text, and elements only. No product UI scenes.
+Interface design belongs in a separate UI skill.
+
 ## What is inside
 
 - `examples/` contains one runnable demo per motion.
@@ -38,9 +43,9 @@ Copy one motion folder into a project and it runs as-is.
 | 06 | Pixel Particles Drift | Ambient | [Demo](examples/06-pixel-particles/index.html) |
 | 07 | Hero Glitch | Ambient | [Demo](examples/07-hero-glitch/index.html) |
 | 08 | Marquee Dual Row | Ambient | [Demo](examples/08-marquee/index.html) |
-| 09 | Hanging Cards | Hanging cards | [Demo](examples/09-hanging-cards/index.html) |
+| 09 | Hanging Shapes | Hanging shapes | [Demo](examples/09-hanging-shapes/index.html) |
 | 10 | FLIP Morph | Transitions | [Demo](examples/10-flip-morph/index.html) |
-| 11 | Card and Button Hovers | Micro-interactions | [Demo](examples/11-card-button-hovers/index.html) |
+| 11 | Element Hovers | Micro-interactions | [Demo](examples/11-element-hovers/index.html) |
 | 12 | View Toggle Slide | Micro-interactions | [Demo](examples/12-view-toggle/index.html) |
 | 13 | Form Reveal | Micro-interactions | [Demo](examples/13-form-reveal/index.html) |
 | 14 | Dialog Rise | Transitions | [Demo](examples/14-dialog-rise/index.html) |
@@ -50,8 +55,8 @@ Copy one motion folder into a project and it runs as-is.
 ## Deduplication
 
 Similar motions were audited and merged. One entrance stagger covers nav,
-page, bio, grid, and card entrances. One column wipe covers route and theme
-transitions. One FLIP morph covers grid and detail flights. Hanging cards are
+page, bio, grid, and element entrances. One column wipe covers route and theme
+transitions. One FLIP morph covers grid and detail flights. Hanging shapes are
 one complete sample instead of four partial ones. Trivial loops and utilities
 (spin badge, scroll hint, guide lines, back-to-top) were removed.
 
@@ -60,7 +65,7 @@ one complete sample instead of four partial ones. Trivial loops and utilities
 No shared `src/` folder. Each motion owns its folder:
 
 ```
-examples/09-hanging-cards/
+examples/09-hanging-shapes/
   index.html      demo markup
   style.css       only this motion styles plus base tokens
   animation.js    only this motion code

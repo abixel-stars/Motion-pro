@@ -6,7 +6,7 @@
     if (reduced || !global.matchMedia("(hover:hover) and (pointer:fine)").matches) return;
     var x = 0, y = 0, w = 38, h = 38, tx = 0, ty = 0, tw = 38, th = 38;
     document.addEventListener("mousemove", function (event) {
-      var hit = event.target.closest("a,button,.card,input,textarea");
+      var hit = event.target.closest("a,button,.plain-block,input,textarea");
       if (hit) {
         var rect = hit.getBoundingClientRect();
         tx = rect.left + rect.width / 2;

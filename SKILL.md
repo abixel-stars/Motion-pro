@@ -5,7 +5,7 @@ description: >
   samples and reusable CSS and JavaScript modules. Use when building,
   fixing, copying, or extending polished web motion:
   greeting preloader, column wipe, menu morph, hero blur stagger, hanging
-  cards, FLIP morphs, liquid glass,
+  elements, FLIP morphs, liquid glass,
   marquee, terminal, and cursor reticle.
 ---
 
@@ -21,6 +21,11 @@ each motion folder carries its own code.
 2. Pick one motion folder under `examples/`.
 3. Copy that folder. Its `style.css` and `animation.js` are self-contained.
 
+## Motion only
+
+Samples use plain shapes, text, and elements only. No product UI scenes.
+Interface design belongs in a separate UI skill.
+
 ## Motion rules
 
 - One easing carries almost everything: `cubic-bezier(.22,1,.36,1)`.
@@ -32,8 +37,8 @@ each motion folder carries its own code.
   320 ms so the eye lands before movement starts.
 - One animation source owns each element or joint. Two systems writing the
   same transform caused the hanging badge desync bug.
-- Clone image and badge as one unit in FLIP flights. Use one timing and no
-  stagger.
+- Clone the whole element as one unit in FLIP flights. Use one timing and
+  no stagger. Strip view-transition-name from clones.
 - Liquid glass fill stays at or below .58 alpha. Opaque glass is rejected.
 - Touch hover backgrounds must clear after tap.
 
@@ -60,9 +65,9 @@ instant rope position, no FLIP flight, and no reticle.
 | 06 | Pixel Particles Drift | Ambient | [Demo](examples/06-pixel-particles/index.html) |
 | 07 | Hero Glitch | Ambient | [Demo](examples/07-hero-glitch/index.html) |
 | 08 | Marquee Dual Row | Ambient | [Demo](examples/08-marquee/index.html) |
-| 09 | Hanging Cards | Hanging cards | [Demo](examples/09-hanging-cards/index.html) |
+| 09 | Hanging Shapes | Hanging shapes | [Demo](examples/09-hanging-shapes/index.html) |
 | 10 | FLIP Morph | Transitions | [Demo](examples/10-flip-morph/index.html) |
-| 11 | Card and Button Hovers | Micro-interactions | [Demo](examples/11-card-button-hovers/index.html) |
+| 11 | Element Hovers | Micro-interactions | [Demo](examples/11-element-hovers/index.html) |
 | 12 | View Toggle Slide | Micro-interactions | [Demo](examples/12-view-toggle/index.html) |
 | 13 | Form Reveal | Micro-interactions | [Demo](examples/13-form-reveal/index.html) |
 | 14 | Dialog Rise | Transitions | [Demo](examples/14-dialog-rise/index.html) |
@@ -74,7 +79,7 @@ instant rope position, no FLIP flight, and no reticle.
 No shared `src/` folder. Each motion owns its folder:
 
 ```
-examples/09-hanging-cards/
+examples/09-hanging-shapes/
   index.html      demo markup
   style.css       only this motion styles plus base tokens
   animation.js    only this motion code
@@ -86,7 +91,7 @@ and `animation.js` are only the demo host.
 ## Deduplication
 
 Similar motions were merged and only the best sample of each kind is kept:
-one entrance stagger, one wipe, one FLIP morph, one hanging-cards system,
+one entrance stagger, one wipe, one FLIP morph, one hanging-elements system,
 one ambient strip loop. Do not re-add per-surface variants of the same motion;
 change target, stagger step, or timing on the kept sample instead.
 
@@ -97,7 +102,7 @@ change target, stagger step, or timing on the kept sample instead.
 - Column wipe: 5 columns, .42 s per phase, 42 ms stagger, swap at 600 ms.
   460 ms, clear at 1350 ms.
 - Menu morph: 580 ms open, 520 ms close, page scale .92 with blur 3 px.
-- Hanging cards: perspective 1000 px, depth step 210 px, peg at 8 percent,
+- Hanging shapes: perspective 1000 px, depth step 210 px, peg at 8 percent,
   pendulum spring k 29.8 and c 2.0, hover spring k 28 and c 5.3.
 - FLIP: 560 ms shared-element flight, safety cleanup at
   duration plus delay plus 150 ms.
@@ -105,7 +110,7 @@ change target, stagger step, or timing on the kept sample instead.
 ## Verification
 
 Run each sample on a phone-sized viewport and a desktop viewport. Check tap
-targets, hover sticking, drag versus scroll, and back hanging cards.
+targets, hover sticking, drag versus scroll, and back hanging shapes.
 A server probe alone is not proof.
 
 ## Modern web APIs

@@ -12,9 +12,9 @@
     var half = count / 2;
     return ((value + half) % count + count) % count - half;
   }
-  function createHanging(stage, cards, options) {
+  function createHanging(stage, elements, options) {
     options = options || {};
-    var count = cards.length;
+    var count = elements.length;
     var pos = 0;
     var target = 0;
     var velocity = 0;
@@ -24,7 +24,7 @@
     var moved = 0;
     var pendAngle = 0;
     var pendVelocity = 0;
-    var hover = cards.map(function () { return { x: 0, v: 0, target: 0 }; });
+    var hover = elements.map(function () { return { x: 0, v: 0, target: 0 }; });
     var lastTime = performance.now();
     function steps() {
       var mobile = stage.clientWidth < 640;
@@ -36,9 +36,9 @@
     function drawRope(step) {
       var rope = stage.querySelector(".rope");
       if (!rope) return;
-      var card = cards[0];
-      var pegX = stage.clientWidth * .42 - card.offsetWidth / 2 + card.offsetWidth * .08;
-      var pegY = stage.clientHeight * .58 - card.offsetHeight / 2 - 13;
+      var element = elements[0];
+      var pegX = stage.clientWidth * .42 - element.offsetWidth / 2 + element.offsetWidth * .08;
+      var pegY = stage.clientHeight * .58 - element.offsetHeight / 2 - 13;
       var length = Math.hypot(step.x, step.y) * 4;
       rope.style.left = (pegX - step.x) + "px";
       rope.style.top = (pegY + step.y) + "px";
@@ -63,7 +63,7 @@
       }
       var step = steps();
       drawRope(step);
-      cards.forEach(function (card, i) {
+      elements.forEach(function (element, i) {
         var r = wrapDelta(i - pos, count);
         var state = hover[i];
         state.v += (-28 * (state.x - state.target) - 5.3 * state.v) * dt;
@@ -71,10 +71,10 @@
         var rotY = -32 - clamp(r, -1, 2.5) * 3;
         var rotX = 3 + clamp(r * 1.6, -3, 5) + state.x;
         var rotZ = 5 - clamp(r, -1, 3) * 1.2 + pendAngle;
-        card.style.transform = "translate(-50%,-50%) translate3d(" + (r * step.x) + "px," + (-r * step.y) + "px," + (-r * 210) + "px) rotateY(" + rotY + "deg) rotateX(" + rotX + "deg) rotateZ(" + rotZ + "deg)";
-        card.style.zIndex = String(100 - Math.round(Math.abs(r) * 10));
-        card.style.opacity = r > 3.32 ? String(clamp(1 - (r - 3.32) / .18, 0, 1)) : r < -1.22 ? String(clamp(1 - (-1.22 - r) / .34, 0, 1)) : "1";
-        card.tabIndex = Math.abs(r) > 1.5 ? -1 : 0;
+        element.style.transform = "translate(-50%,-50%) translate3d(" + (r * step.x) + "px," + (-r * step.y) + "px," + (-r * 210) + "px) rotateY(" + rotY + "deg) rotateX(" + rotX + "deg) rotateZ(" + rotZ + "deg)";
+        element.style.zIndex = String(100 - Math.round(Math.abs(r) * 10));
+        element.style.opacity = r > 3.32 ? String(clamp(1 - (r - 3.32) / .18, 0, 1)) : r < -1.22 ? String(clamp(1 - (-1.22 - r) / .34, 0, 1)) : "1";
+        element.tabIndex = Math.abs(r) > 1.5 ? -1 : 0;
       });
       if (options.onFocus) {
         var focused = ((Math.round(pos) % count) + count) % count;
@@ -111,11 +111,11 @@
       if (event.key === "ArrowRight") target += 1;
       if (event.key === "ArrowLeft") target -= 1;
     });
-    cards.forEach(function (card, i) {
-      card.addEventListener("mouseenter", function () { hover[i].target = 13.5; if (options.onFocus) options.onFocus(i); });
-      card.addEventListener("mouseleave", function () { hover[i].target = 0; });
-      card.addEventListener("focus", function () { hover[i].target = 13.5; });
-      card.addEventListener("blur", function () { hover[i].target = 0; });
+    elements.forEach(function (element, i) {
+      element.addEventListener("mouseenter", function () { hover[i].target = 13.5; if (options.onFocus) options.onFocus(i); });
+      element.addEventListener("mouseleave", function () { hover[i].target = 0; });
+      element.addEventListener("focus", function () { hover[i].target = 13.5; });
+      element.addEventListener("blur", function () { hover[i].target = 0; });
     });
     requestAnimationFrame(frame);
     return {

@@ -16,14 +16,56 @@
     <p><a href="../../index.html">Back to all samples</a></p>
   </header>
   <section class="stage" aria-label="FLIP Morph demo">
-<div id="flipStage" style="position:relative;min-height:380px"><div class="flip-grid" id="fromGrid"><div class="flip-slot" data-name="Alpha" style="view-transition-name:card-alpha">Alpha</div><div class="flip-slot" data-name="Beta" style="view-transition-name:card-beta">Beta</div></div><div class="flip-grid" id="toGrid" hidden style="grid-template-columns:1fr"><div class="flip-slot" data-name="Alpha" style="height:150px;view-transition-name:card-alpha">Alpha</div><div class="flip-slot" data-name="Beta" style="height:150px;view-transition-name:card-beta">Beta</div></div></div>
+<div id="flipStage" class="flip-stage">
+<div class="flip-grid" id="fromGrid">
+<div class="flip-shape circle" style="view-transition-name:shape-alpha"><span>Alpha</span></div>
+<div class="flip-shape square" style="view-transition-name:shape-beta"><span>Beta</span></div>
+</div>
+<div class="flip-grid stacked" id="toGrid" hidden>
+<div class="flip-shape bar" style="view-transition-name:shape-alpha"><span>Alpha</span></div>
+<div class="flip-shape bar alt" style="view-transition-name:shape-beta"><span>Beta</span></div>
+</div>
+</div>
   </section>
   <div class="spec" aria-label="Motion specification"><span>Trigger: layout toggle</span><span>View Transitions</span><span>FLIP fallback</span></div>
   <div class="controls"><button class="btn" id="morph">Morph layout</button></div>
 </main>
 <script src="animation.js"></script>
 <script>
-var stage=document.getElementById("flipStage"),from=document.getElementById("fromGrid"),to=document.getElementById("toGrid"),grid=false;document.getElementById("morph").onclick=function(){var source=grid?to:from,target=grid?from:to;if(document.startViewTransition&&!MotionPro.reduced){document.startViewTransition(function(){source.hidden=true;target.hidden=false});grid=!grid;return}var flights=Array.from(source.children).map(function(slot,i){var made=MotionProFlip.makeClone(slot,stage);return{made:made,target:target.children[i]}});source.hidden=true;target.hidden=false;flights.forEach(function(item){var rect=item.target.getBoundingClientRect(),stageRect=stage.getBoundingClientRect();item.target.style.visibility="hidden";MotionProFlip.flyClone(item.made.clone,item.made.rect,{left:rect.left-stageRect.left,top:rect.top-stageRect.top,width:rect.width,height:rect.height},560,0,function(){item.target.style.visibility=""},{rotFrom:grid?0:3,rotTo:grid?3:0})});grid=!grid};
+const stage=document.getElementById("flipStage");
+const from=document.getElementById("fromGrid");
+const to=document.getElementById("toGrid");
+const button=document.getElementById("morph");
+let stacked=false;
+let busy=false;
+function swap(source,target){source.hidden=true;target.hidden=false;}
+button.addEventListener("click",async()=>{
+  if(busy)return;
+  busy=true;button.disabled=true;
+  const source=stacked?to:from;
+  const target=stacked?from:to;
+  try{
+    if(document.startViewTransition&&!MotionPro.reduced){
+      const transition=document.startViewTransition(()=>swap(source,target));
+      await transition.finished.catch(()=>{});
+    }else if(MotionPro.reduced){
+      swap(source,target);
+    }else{
+      const flights=[...source.children].map((slot,i)=>({made:MotionProFlip.makeClone(slot,stage),target:target.children[i]}));
+      swap(source,target);
+      await Promise.all(flights.map(({made,target:el})=>{
+        const rect=el.getBoundingClientRect();
+        const stageRect=stage.getBoundingClientRect();
+        el.style.visibility="hidden";
+        return MotionProFlip.flyClone(made.clone,made.rect,{left:rect.left-stageRect.left,top:rect.top-stageRect.top,width:rect.width,height:rect.height},560)
+          .finally(()=>{el.style.visibility="";});
+      }));
+    }
+    stacked=!stacked;
+  }finally{
+    busy=false;button.disabled=false;
+  }
+});
 </script>
 </body>
 </html>
