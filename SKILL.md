@@ -1,11 +1,11 @@
 ---
 name: portfolio-motion
 description: >
-  Complete motion system of the portfolio-abi website with 35 runnable
+  Complete motion system of the portfolio-abi website with 30 runnable
   samples and reusable CSS and JavaScript modules. Use when building,
   fixing, copying, or extending motion that should move like the portfolio:
   greeting preloader, column wipe, menu morph, hero blur stagger, hanging
-  project cards, FLIP morphs, liquid glass, robot wave and tap-to-look,
+  project cards, FLIP morphs, liquid glass,
   marquee, terminal, pixel wipe, and cursor reticle.
 ---
 
@@ -17,15 +17,13 @@ shared implementation lives under `src/`.
 
 ## Start here
 
-1. Open `index.html` to run all 35 samples.
+1. Open `index.html` to run all 30 samples.
 2. Copy `src/motion.css` for tokens, keyframes, materials, and demo surfaces.
 3. Load `src/motion.js` for preloader, wipes, menu morph, particles,
    reticle, and back-to-top helpers.
 4. Load `src/hanging.js` for the rope layout, inertia, pendulum, and hover
    spring.
 5. Load `src/flip.js` for shared-element clone flights.
-6. Load `src/robot.js` for wave angles, tap-to-look timing, Three.js joint
-   helpers, and the DOM robot demo driver.
 
 ## Motion rules
 
@@ -37,14 +35,10 @@ shared implementation lives under `src/`.
 - Stagger steps stay between 55 and 70 ms. Base delay stays between 180 and
   320 ms so the eye lands before movement starts.
 - One animation source owns each element or joint. Two systems writing the
-  same transform caused the robot finger and hanging badge desync bugs.
+  same transform caused the hanging badge desync bug.
 - Clone image and badge as one unit in FLIP flights. Use one timing and no
   stagger.
-- Robot fingers stay open and move as one unit. The hand does one thing:
-  wave. Do not re-add per-finger curl gestures.
 - Liquid glass fill stays at or below .58 alpha. Opaque glass is rejected.
-- Gradient fade under the robot stays at 13 percent height and follows the
-  active theme. Never use a fixed black fog.
 - Touch hover backgrounds must clear after tap.
 
 ## Reduced motion
@@ -56,7 +50,7 @@ will not run.
 
 Covered behavior includes instant route and theme swaps, skipped preloader,
 disabled particles and loops, visible hero words, unshrunk menu page,
-instant rope position, no FLIP flight, static robot frame, no reticle, and
+instant rope position, no FLIP flight, no reticle, and
 instant back-to-top.
 
 ## Inventory
@@ -92,12 +86,7 @@ instant back-to-top.
 | 27 | Skill Card Stagger | Entrances | [Demo](examples/27-skill-card-stagger/index.html) |
 | 28 | Terminal Open and Blink | Micro-interactions | [Demo](examples/28-terminal-blink/index.html) |
 | 29 | Cursor Reticle Lag | Micro-interactions | [Demo](examples/29-cursor-reticle/index.html) |
-| 30 | Robot Wave, Halo Only | Robot | [Demo](examples/30-robot-wave/index.html) |
-| 31 | Robot Head Follow and Tap Look | Robot | [Demo](examples/31-robot-head-tap-look/index.html) |
-| 32 | Robot Drag Turn and Idle Bob | Robot | [Demo](examples/32-robot-drag-bob/index.html) |
-| 33 | Robot Eye Blink | Robot | [Demo](examples/33-robot-eye-blink/index.html) |
-| 34 | Robot Fade-In and Gradient Fade | Robot | [Demo](examples/34-robot-fade-gradient/index.html) |
-| 35 | Back to Top | Micro-interactions | [Demo](examples/35-back-to-top/index.html) |
+| 30 | Back to Top | Micro-interactions | [Demo](examples/30-back-to-top/index.html) |
 
 ## Exact values to preserve
 
@@ -111,13 +100,9 @@ instant back-to-top.
   pendulum spring k 29.8 and c 2.0, hover spring k 28 and c 5.3.
 - FLIP: 560 ms hang to grid, 520 ms detail morph, safety cleanup at
   duration plus delay plus 150 ms.
-- Robot wave: shared phase `sin(t * 5.4)`, shoulder .035, elbow .11,
-  wrist .17, fingers and thumb .035.
-- Robot tap look: yaw .82 rad, segments at .45, .95, 1.55, 2.05, and
-  2.55 seconds, starting side alternates.
 
 ## Verification
 
 Run each sample on a phone-sized viewport and a desktop viewport. Check tap
-targets, hover sticking, drag versus scroll, back hanging cards, cropped
-hands, and non-uniform robot scaling. A server probe alone is not proof.
+targets, hover sticking, drag versus scroll, and back hanging cards.
+A server probe alone is not proof.

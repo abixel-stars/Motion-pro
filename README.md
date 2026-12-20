@@ -1,6 +1,6 @@
 # Portfolio Motion
 
-The complete motion system of the portfolio-abi website, packaged as 35
+The complete motion system of the portfolio-abi website, packaged as 30
 runnable samples plus reusable CSS and JavaScript modules.
 
 Open `index.html` in a browser to run every sample. No build step and no
@@ -10,15 +10,13 @@ dependency are required.
 
 - `examples/` contains one runnable demo per motion.
 - `src/motion.css` contains design tokens, keyframes, liquid glass, hanging
-  card surfaces, robot demo surfaces, and reduced-motion rules.
+  card surfaces and reduced-motion rules.
 - `src/motion.js` contains the preloader, column wipe, theme pixel wipe,
   menu morph, particles, cursor reticle, and back-to-top helpers.
 - `src/hanging.js` contains the 3D rope layout, inertia, wrap loop,
   pendulum, idle sway hooks, and hover spring.
 - `src/flip.js` contains shared-element clone flights for grid and detail
   morphs.
-- `src/robot.js` contains wave timing, tap-to-look timing, Three.js joint
-  helpers, and a DOM robot driver for the samples.
 - `SKILL.md` is the agent entry point with rules, exact values, and the full
   inventory.
 
@@ -29,7 +27,6 @@ dependency are required.
 <script src="src/motion.js"></script>
 <script src="src/flip.js"></script>
 <script src="src/hanging.js"></script>
-<script src="src/robot.js"></script>
 ```
 
 Use only the modules a page needs. The samples show the smallest working
@@ -68,12 +65,7 @@ markup for each motion.
 | 27 | Skill Card Stagger | Entrances | [Demo](examples/27-skill-card-stagger/index.html) |
 | 28 | Terminal Open and Blink | Micro-interactions | [Demo](examples/28-terminal-blink/index.html) |
 | 29 | Cursor Reticle Lag | Micro-interactions | [Demo](examples/29-cursor-reticle/index.html) |
-| 30 | Robot Wave, Halo Only | Robot | [Demo](examples/30-robot-wave/index.html) |
-| 31 | Robot Head Follow and Tap Look | Robot | [Demo](examples/31-robot-head-tap-look/index.html) |
-| 32 | Robot Drag Turn and Idle Bob | Robot | [Demo](examples/32-robot-drag-bob/index.html) |
-| 33 | Robot Eye Blink | Robot | [Demo](examples/33-robot-eye-blink/index.html) |
-| 34 | Robot Fade-In and Gradient Fade | Robot | [Demo](examples/34-robot-fade-gradient/index.html) |
-| 35 | Back to Top | Micro-interactions | [Demo](examples/35-back-to-top/index.html) |
+| 30 | Back to Top | Micro-interactions | [Demo](examples/30-back-to-top/index.html) |
 
 ## Principles
 
@@ -81,13 +73,12 @@ markup for each motion.
 2. Blur, rise, and sharpen is the entrance signature.
 3. One animation source owns each element or joint.
 4. Shared-element flights move image and badge as one clone unit.
-5. Robot fingers stay open and move as one unit during the wave.
-6. Liquid glass stays translucent.
-7. Reduced motion always lands on a visible final state.
+5. Liquid glass stays translucent.
+6. Reduced motion always lands on a visible final state.
 
 ## Accessibility
 
-Every sample respects `prefers-reduced-motion`. Interactive robot and menu
+Every sample respects `prefers-reduced-motion`. Interactive menu
 samples keep keyboard paths. Touch hover states are neutralized so a tap
 does not leave a stuck background behind.
 

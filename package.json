@@ -6,6 +6,6 @@
   "license": "MIT",
   "author": "abixel-stars",
   "scripts": {
-    "check": "node --check src/motion.js && node --check src/flip.js && node --check src/hanging.js && node --check src/robot.js"
+    "check": "node --check src/motion.js && node --check src/flip.js && node --check src/hanging.js"
   }
 }

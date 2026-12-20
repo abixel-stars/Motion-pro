@@ -154,21 +154,6 @@ body.menu-open .menu-shell{transform:scale(.92);opacity:.55;filter:blur(3px) sat
 .reticle i:nth-child(2){right:0;top:0;border-width:2px 2px 0 0}
 .reticle i:nth-child(3){left:0;bottom:0;border-width:0 0 2px 2px}
 .reticle i:nth-child(4){right:0;bottom:0;border-width:0 2px 2px 0}
-.robot-stage{display:grid;place-items:center;background:radial-gradient(circle at 50% 38%,rgba(49,94,255,.16),transparent 34%),var(--surface)}
-.robot{position:relative;width:230px;height:330px;cursor:grab;touch-action:pan-y}
-.robot:active{cursor:grabbing}
-.robot-head{position:absolute;left:50%;top:8px;width:118px;height:138px;margin-left:-59px;border-radius:48% 48% 46% 46%;background:linear-gradient(90deg,#05070D 0 72%,#fff 73%);box-shadow:inset -18px 0 28px rgba(255,255,255,.18),0 24px 44px -28px rgba(8,18,38,.6);transform-origin:50% 88%}
-.robot-eye{position:absolute;top:62px;width:13px;height:13px;border-radius:3px;background:#8FB0E8;box-shadow:0 0 14px rgba(143,176,232,.9)}
-.robot-eye.left{left:34px}.robot-eye.right{left:66px}
-.robot-body{position:absolute;left:50%;top:142px;width:150px;height:150px;margin-left:-75px;border-radius:46px 46px 34px 34px;background:#fff;border:1px solid var(--border)}
-.robot-core{position:absolute;left:50%;top:54px;width:18px;height:18px;margin-left:-9px;background:var(--pill);border-radius:4px}
-.robot-arm{position:absolute;top:158px;width:34px;height:128px;border-radius:999px;background:#fff;border:1px solid var(--border);transform-origin:50% 14px}
-.robot-arm.left{left:18px;transform:rotate(12deg)}
-.robot-arm.right{right:18px}
-.robot-hand{position:absolute;left:50%;bottom:-28px;width:42px;height:42px;margin-left:-21px;border-radius:14px;background:#fff;border:1px solid var(--border)}
-.robot-hand::before{content:"";position:absolute;left:7px;right:7px;top:-13px;height:16px;background:repeating-linear-gradient(90deg,#fff 0 5px,transparent 5px 9px);border-radius:6px 6px 0 0}
-.robot-wrap{position:relative;overflow:hidden;border-radius:28px}
-.robot-wrap::after{content:"";position:absolute;left:0;right:0;bottom:0;height:13%;z-index:4;pointer-events:none;background:linear-gradient(180deg,var(--fade0) 0%,var(--canvas) 100%)}
 .fade-in{opacity:0;transition:opacity .7s ease}
 .fade-in.ready{opacity:1}
 .back-top{position:fixed;right:22px;bottom:22px;width:48px;height:48px;border-radius:50%;border:1px solid var(--border);background:var(--fg);color:var(--canvas);display:none;z-index:20}
