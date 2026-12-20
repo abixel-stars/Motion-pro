@@ -1,6 +1,6 @@
 # Motion Pro
 
-A general-purpose web motion system, packaged as 30
+A general-purpose web motion system, packaged as 16
 runnable samples plus reusable CSS and JavaScript modules.
 
 Live demo: https://abixel-stars.github.io/Motion-pro/
@@ -13,8 +13,8 @@ dependency are required.
 - `examples/` contains one runnable demo per motion.
 - `src/motion.css` contains design tokens, keyframes, liquid glass, hanging
   card surfaces and reduced-motion rules.
-- `src/motion.js` contains the preloader, column wipe, theme pixel wipe,
-  menu morph, particles, cursor reticle, and back-to-top helpers.
+- `src/motion.js` contains the preloader, column wipe, menu morph, particles,
+  and cursor reticle helpers.
 - `src/hanging.js` contains the 3D rope layout, inertia, wrap loop,
   pendulum, idle sway hooks, and hover spring.
 - `src/flip.js` contains shared-element clone flights for grid and detail
@@ -38,36 +38,30 @@ markup for each motion.
 
 | # | Motion | Group | Sample |
 |---|---|---|---|
-| 01 | Guide Lines Draw | Entrances | [Demo](examples/01-guide-lines/index.html) |
-| 02 | Pixel Particles Drift | Ambient | [Demo](examples/02-pixel-particles/index.html) |
-| 03 | Greeting Preloader | Entrances | [Demo](examples/03-greeting-preloader/index.html) |
-| 04 | Nav Drop-In | Entrances | [Demo](examples/04-nav-drop-in/index.html) |
-| 05 | Hero Word Blur Stagger | Entrances | [Demo](examples/05-hero-word-blur/index.html) |
-| 06 | Hero Glitch | Ambient | [Demo](examples/06-hero-glitch/index.html) |
-| 07 | Spin Badge | Ambient | [Demo](examples/07-spin-badge/index.html) |
-| 08 | Scroll Hint Bob | Ambient | [Demo](examples/08-scroll-hint/index.html) |
-| 09 | Page Stagger | Entrances | [Demo](examples/09-page-stagger/index.html) |
-| 10 | Bio Blur Clear | Entrances | [Demo](examples/10-bio-blur-clear/index.html) |
-| 11 | Column Wipe | Transitions | [Demo](examples/11-column-wipe/index.html) |
-| 12 | Theme Pixel Wipe | Transitions | [Demo](examples/12-theme-pixel-wipe/index.html) |
-| 13 | Liquid Glass | Materials | [Demo](examples/13-liquid-glass/index.html) |
-| 14 | Menu Morph | Transitions | [Demo](examples/14-menu-morph/index.html) |
-| 15 | Marquee Dual Row | Ambient | [Demo](examples/15-marquee/index.html) |
-| 16 | Card and Button Hovers | Micro-interactions | [Demo](examples/16-card-button-hovers/index.html) |
-| 17 | Hanging Rope 3D Layout | Hanging cards | [Demo](examples/17-hanging-rope-layout/index.html) |
-| 18 | Rope Inertia and Wrap Loop | Hanging cards | [Demo](examples/18-rope-inertia-wrap/index.html) |
-| 19 | Pendulum and Idle Sway | Hanging cards | [Demo](examples/19-pendulum-sway/index.html) |
-| 20 | Card Hover Spring and Info Swap | Hanging cards | [Demo](examples/20-card-hover-info-swap/index.html) |
-| 21 | View Toggle Slide | Micro-interactions | [Demo](examples/21-view-toggle/index.html) |
-| 22 | FLIP Morph Hang to Grid | Hanging cards | [Demo](examples/22-flip-hang-grid/index.html) |
-| 23 | Grid Flip-In Stagger | Entrances | [Demo](examples/23-grid-flip-in/index.html) |
-| 24 | Project Detail Morph | Transitions | [Demo](examples/24-project-detail-morph/index.html) |
-| 25 | Modal Rise | Transitions | [Demo](examples/25-modal-rise/index.html) |
-| 26 | Guestbook Form Reveal | Micro-interactions | [Demo](examples/26-guestbook-reveal/index.html) |
-| 27 | Skill Card Stagger | Entrances | [Demo](examples/27-skill-card-stagger/index.html) |
-| 28 | Terminal Open and Blink | Micro-interactions | [Demo](examples/28-terminal-blink/index.html) |
-| 29 | Cursor Reticle Lag | Micro-interactions | [Demo](examples/29-cursor-reticle/index.html) |
-| 30 | Back to Top | Micro-interactions | [Demo](examples/30-back-to-top/index.html) |
+| 01 | Greeting Preloader | Entrances | [Demo](examples/01-greeting-preloader/index.html) |
+| 02 | Hero Word Blur Stagger | Entrances | [Demo](examples/02-hero-word-blur-stagger/index.html) |
+| 03 | Column Wipe | Transitions | [Demo](examples/03-column-wipe/index.html) |
+| 04 | Menu Morph | Transitions | [Demo](examples/04-menu-morph/index.html) |
+| 05 | Liquid Glass | Materials | [Demo](examples/05-liquid-glass/index.html) |
+| 06 | Pixel Particles Drift | Ambient | [Demo](examples/06-pixel-particles/index.html) |
+| 07 | Hero Glitch | Ambient | [Demo](examples/07-hero-glitch/index.html) |
+| 08 | Marquee Dual Row | Ambient | [Demo](examples/08-marquee/index.html) |
+| 09 | Hanging Cards | Hanging cards | [Demo](examples/09-hanging-cards/index.html) |
+| 10 | FLIP Morph | Transitions | [Demo](examples/10-flip-morph/index.html) |
+| 11 | Card and Button Hovers | Micro-interactions | [Demo](examples/11-card-button-hovers/index.html) |
+| 12 | View Toggle Slide | Micro-interactions | [Demo](examples/12-view-toggle/index.html) |
+| 13 | Form Reveal | Micro-interactions | [Demo](examples/13-form-reveal/index.html) |
+| 14 | Dialog Rise | Transitions | [Demo](examples/14-dialog-rise/index.html) |
+| 15 | Terminal Open and Blink | Micro-interactions | [Demo](examples/15-terminal-blink/index.html) |
+| 16 | Cursor Reticle Lag | Micro-interactions | [Demo](examples/16-cursor-reticle/index.html) |
+
+## Deduplication
+
+Similar motions were audited and merged. One entrance stagger covers nav,
+page, bio, grid, and card entrances. One column wipe covers route and theme
+transitions. One FLIP morph covers grid and detail flights. Hanging cards are
+one complete sample instead of four partial ones. Trivial loops and utilities
+(spin badge, scroll hint, guide lines, back-to-top) were removed.
 
 ## Principles
 
@@ -92,7 +86,7 @@ MIT. See `LICENSE`.
 
 Samples prefer native platform APIs, checked against Modern Web Guidance:
 cross-document and same-document View Transitions with a FLIP fallback,
-scroll-driven animations for progress and back-to-top, native dialog with
+scroll-driven animations for progress, native dialog with
 light dismiss plus starting-style entry and exit, color-scheme with
 light-dark tokens, container queries, and reduced-motion gates on every
 non-essential motion.

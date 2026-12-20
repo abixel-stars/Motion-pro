@@ -73,24 +73,6 @@
       setTimeout(function () { wipe.className = "col-wipe"; }, 600);
     }, 600);
   }
-  function buildPixelWipe(root) {
-    root.innerHTML = "";
-    for (var y = 0; y < 9; y++) {
-      for (var x = 0; x < 14; x++) {
-        var cell = document.createElement("i");
-        cell.style.setProperty("--d", String(Math.round(((x + y) / 23) * 380)));
-        root.appendChild(cell);
-      }
-    }
-  }
-  function themePixelWipe(root, flip) {
-    if (reduced) { flip(); return; }
-    buildPixelWipe(root);
-    root.className = "pixel-wipe in";
-    setTimeout(flip, 460);
-    setTimeout(function () { root.className = "pixel-wipe out"; }, 560);
-    setTimeout(function () { root.className = "pixel-wipe"; root.innerHTML = ""; }, 1350);
-  }
   function menuMorph(menu, nav, open) {
     var navRect = nav.getBoundingClientRect();
     var stageRect = menu.offsetParent.getBoundingClientRect();
@@ -128,14 +110,6 @@
       requestAnimationFrame(frame);
     })();
   }
-  function backToTop(button) {
-    global.addEventListener("scroll", function () {
-      button.classList.toggle("show", global.scrollY > 600);
-    }, { passive: true });
-    button.addEventListener("click", function () {
-      global.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
-    });
-  }
   global.MotionPro = {
     SPRING: SPRING,
     reduced: reduced,
@@ -146,9 +120,7 @@
     particles: particles,
     preloader: preloader,
     columnWipe: columnWipe,
-    themePixelWipe: themePixelWipe,
     menuMorph: menuMorph,
-    reticle: reticle,
-    backToTop: backToTop
+    reticle: reticle
   };
 })(window);

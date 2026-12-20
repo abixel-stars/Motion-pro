@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>14 Dialog Rise | Motion Pro</title>
+<link rel="stylesheet" href="../../src/motion.css">
+</head>
+<body>
+<main class="demo">
+  <header class="demo-head">
+    <p class="eyebrow">Transitions · Motion 14 of 16</p>
+    <h1>Dialog Rise</h1>
+    <p>Native dialog with light dismiss rises and sharpens over a blurred backdrop.</p>
+    <p><a href="../../index.html">Back to all samples</a></p>
+  </header>
+  <section class="stage" aria-label="Dialog Rise demo">
+<div class="card"><h2>Open the dialog</h2><p>Native dialog with light dismiss: backdrop click, close button, and Escape dismiss it.</p></div><dialog class="modal-card liquid" id="modal" closedby="any" aria-labelledby="modalTitle"><h2 id="modalTitle">Dialog title</h2><p>Entry and exit animate natively with starting-style and allow-discrete.</p><form method="dialog"><button class="btn" id="close">Close</button></form></dialog>
+  </section>
+  <div class="controls"><button class="btn" id="open">Open dialog</button></div>
+</main>
+<script src="../../src/motion.js"></script>
+<script>
+var modal=document.getElementById("modal");document.getElementById("open").onclick=function(){modal.showModal()};modal.addEventListener("click",function(event){var r=modal.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)modal.close()});
+</script>
+</body>
+</html>

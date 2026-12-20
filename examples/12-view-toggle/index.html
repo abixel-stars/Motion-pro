@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>12 View Toggle Slide | Motion Pro</title>
+<link rel="stylesheet" href="../../src/motion.css">
+</head>
+<body>
+<main class="demo">
+  <header class="demo-head">
+    <p class="eyebrow">Micro-interactions · Motion 12 of 16</p>
+    <h1>View Toggle Slide</h1>
+    <p>One sliding pill is the active state inside an 84 by 40 switch.</p>
+    <p><a href="../../index.html">Back to all samples</a></p>
+  </header>
+  <section class="stage" aria-label="View Toggle Slide demo">
+<div class="view-toggle" id="toggle"><i></i><button class="active" id="hangBtn" aria-label="Hanging view">⌁</button><button id="gridBtn" aria-label="Grid view">▦</button></div><h2 id="mode">Gantung</h2>
+  </section>
+  <div class="controls"></div>
+</main>
+<script src="../../src/motion.js"></script>
+<script>
+var toggle=document.getElementById("toggle");function setMode(grid){toggle.classList.toggle("grid",grid);document.getElementById("hangBtn").classList.toggle("active",!grid);document.getElementById("gridBtn").classList.toggle("active",grid);document.getElementById("mode").textContent=grid?"Grid":"Gantung"}document.getElementById("hangBtn").onclick=function(){setMode(false)};document.getElementById("gridBtn").onclick=function(){setMode(true)};
+</script>
+</body>
+</html>

@@ -33,13 +33,6 @@ button{font:inherit;cursor:pointer}
 .card{background:var(--canvas);border:1px solid var(--border);border-radius:22px;padding:22px;box-shadow:0 18px 44px -30px rgba(8,18,38,.45)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-.guides{position:absolute;inset:0;pointer-events:none}
-.guides i{position:absolute;top:0;bottom:0;width:1px;opacity:.55;background:repeating-linear-gradient(180deg,var(--border) 0 6px,transparent 6px 12px);transform-origin:top}
-.guides i:nth-child(1){left:24px}.guides i:nth-child(2){left:50%}.guides i:nth-child(3){right:24px}
-.guides.draw i{animation:guideDraw .8s var(--spring) both}
-.guides.draw i:nth-child(2){animation-delay:.08s}
-.guides.draw i:nth-child(3){animation-delay:.16s}
-@keyframes guideDraw{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 #particles{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
 .preloader{position:absolute;inset:0;background:var(--canvas);display:grid;place-items:center;z-index:5;transition:transform .6s var(--spring),border-radius .6s var(--spring),opacity .45s ease .12s,visibility .65s}
 .preloader.done{transform:scale(.94);border-radius:32px;opacity:0;visibility:hidden}
@@ -57,27 +50,14 @@ body.preloading .nav-pill{transform:translate(-50%,-96px);opacity:0}
 @keyframes wordIn{from{opacity:0;transform:translateY(16px);filter:blur(12px)}to{opacity:1;transform:none;filter:blur(0)}}
 .glitch{animation:glitch 2.4s step-end infinite}
 @keyframes glitch{0%,88%,100%{text-shadow:none;transform:none}89%{text-shadow:3px 0 rgba(20,38,76,.55),-3px 0 rgba(143,176,232,.6);transform:translateX(2px)}92%{text-shadow:-3px 0 rgba(20,38,76,.55),3px 0 rgba(143,176,232,.6);transform:translateX(-2px)}95%{text-shadow:none;transform:none}}
-.spin-badge{width:132px;height:132px;animation:kursorPutar 4.2s linear infinite}
-@keyframes kursorPutar{to{transform:rotate(360deg)}}
-.scroll-hint{text-align:center;font:600 12px ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase}
-.scroll-hint span{display:block;font-size:22px;animation:bob 1s ease-in-out infinite}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
 .st{opacity:0;animation:pageIn .6s var(--spring) both;animation-delay:calc(260ms + var(--d,0)*65ms)}
 @keyframes pageIn{from{opacity:0;transform:translateY(16px);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
-.bio p{filter:blur(7px);opacity:.25;transition:filter .9s ease,opacity .9s ease}
-.bio p.clear{filter:blur(0);opacity:1}
 .col-wipe{position:absolute;inset:0;display:flex;pointer-events:none;z-index:8}
 .col-wipe i{flex:0 0 20%;height:100%;background:var(--canvas);border-left:1px solid var(--border);transform:scaleY(0)}
 .col-wipe.cover i{transform-origin:top;animation:colCover .42s var(--spring) both;animation-delay:calc(var(--i)*42ms)}
 .col-wipe.reveal i{transform-origin:bottom;animation:colReveal .42s var(--spring) both;animation-delay:calc((4 - var(--i))*42ms)}
 @keyframes colCover{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 @keyframes colReveal{from{transform:scaleY(1)}to{transform:scaleY(0)}}
-.pixel-wipe{position:absolute;inset:0;display:grid;grid-template-columns:repeat(14,1fr);grid-template-rows:repeat(9,1fr);pointer-events:none;z-index:9}
-.pixel-wipe i{background:#12233F;transform:scale(0)}
-.pixel-wipe.in i{animation:sqIn .32s var(--spring) both;animation-delay:calc(var(--d)*1ms)}
-.pixel-wipe.out i{animation:sqOut .32s var(--spring) both;animation-delay:calc(var(--d)*1ms)}
-@keyframes sqIn{to{transform:scale(1.02)}}
-@keyframes sqOut{from{transform:scale(1.02)}to{transform:scale(0)}}
 .liquid{background:linear-gradient(155deg,rgba(255,255,255,.26),rgba(255,255,255,0) 46%),rgba(255,255,255,.45);-webkit-backdrop-filter:blur(22px) saturate(140%);backdrop-filter:blur(22px) saturate(140%);border:1px solid rgba(20,38,76,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 0 0 1px rgba(255,255,255,.3),inset 0 -10px 18px -12px rgba(20,38,76,.22),0 16px 40px -14px rgba(8,18,38,.38)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .liquid{background:linear-gradient(155deg,rgba(255,255,255,.10),rgba(255,255,255,0) 46%),rgba(18,35,63,.45);border-color:rgba(255,255,255,.16)}}
 [data-theme="dark"] .liquid{background:linear-gradient(155deg,rgba(255,255,255,.10),rgba(255,255,255,0) 46%),rgba(18,35,63,.45);border-color:rgba(255,255,255,.16)}
@@ -102,8 +82,6 @@ body.menu-open .menu-shell{transform:scale(.92);opacity:.55;filter:blur(3px) sat
 .thumb{height:150px;border-radius:16px;background:linear-gradient(135deg,var(--pill),#8FB0E8);overflow:hidden}
 .thumb i{display:block;width:100%;height:100%;background:radial-gradient(circle at 70% 30%,#fff 0 12%,transparent 13%);transition:transform .7s var(--spring)}
 .hover-card:hover .thumb i{transform:scale(1.04)}
-.skill-card{transition:transform .35s var(--spring),box-shadow .35s ease}
-.skill-card:hover{transform:translateY(-4px)}
 .hang-stage{perspective:1000px;min-height:460px;touch-action:pan-y;cursor:grab}
 .hang-stage:active{cursor:grabbing}
 .rope{position:absolute;height:2px;background:var(--fg);opacity:.55;transform-origin:left center;pointer-events:none}
@@ -121,22 +99,12 @@ body.menu-open .menu-shell{transform:scale(.92);opacity:.55;filter:blur(3px) sat
 .view-toggle button.active{color:#fff}
 .flip-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
 .flip-slot{height:180px;border-radius:18px;background:linear-gradient(135deg,var(--pill),#8FB0E8);color:#fff;display:grid;place-items:end start;padding:18px;font-weight:800}
-.flip-in{animation:flipIn .55s var(--spring) both;animation-delay:calc(var(--i)*70ms)}
-@keyframes flipIn{from{opacity:0;transform:translateY(34px) rotateX(14deg) scale(.94)}to{opacity:1;transform:none}}
-.detail{position:absolute;inset:24px;border-radius:26px;background:var(--canvas);border:1px solid var(--border);padding:24px;opacity:0;visibility:hidden;transition:opacity .38s ease,visibility .45s;z-index:7}
-.detail.open{opacity:1;visibility:visible}
-.detail-hero{height:210px;border-radius:18px;background:linear-gradient(135deg,var(--pill),#8FB0E8)}
-.detail-body{opacity:0;transform:translateY(22px);filter:blur(6px);transition:opacity .32s ease,transform .38s var(--spring),filter .38s ease}
-.detail.shown .detail-body{opacity:1;transform:none;filter:blur(0)}
-.modal-backdrop{position:absolute;inset:0;background:rgba(20,38,76,.22);backdrop-filter:blur(8px);display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s;z-index:7}
-.modal-backdrop.open{opacity:1;visibility:visible}
 .modal-card{width:min(420px,calc(100% - 32px));border-radius:26px;padding:28px;animation:modalUp .5s var(--spring)}
 @keyframes modalUp{from{opacity:0;transform:translateY(30px) scale(.97);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
 .guest-form{max-height:0;opacity:0;transform:translateY(-10px);visibility:hidden;overflow:hidden;transition:max-height .6s var(--spring),opacity .45s ease .08s,transform .55s var(--spring),visibility .6s,margin .55s var(--spring)}
 .guest-form.open{max-height:720px;opacity:1;transform:none;visibility:visible;margin-top:18px}
 .guest-form label{display:block;font-weight:650;margin:14px 0 6px}
 .guest-form input,.guest-form textarea{width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:14px;background:var(--canvas);color:var(--fg)}
-.skill-stagger{opacity:0;animation:pageIn .55s var(--spring) both;animation-delay:calc(300ms + var(--i,0)*55ms)}
 .terminal{background:#07101F;color:#DCE8FF;border-radius:22px;padding:24px;min-height:340px;font-family:ui-monospace,monospace;animation:termIn .35s ease}
 @keyframes termIn{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
 .blink{display:inline-block;width:9px;height:18px;background:currentColor;vertical-align:-3px;animation:blink 1.06s step-end infinite}
@@ -149,21 +117,18 @@ body.menu-open .menu-shell{transform:scale(.92);opacity:.55;filter:blur(3px) sat
 .reticle i:nth-child(4){right:0;bottom:0;border-width:0 2px 2px 0}
 .fade-in{opacity:0;transition:opacity .7s ease}
 .fade-in.ready{opacity:1}
-.back-top{position:fixed;right:22px;bottom:22px;width:48px;height:48px;border-radius:50%;border:1px solid var(--border);background:var(--fg);color:var(--canvas);display:none;z-index:20}
-.back-top.show{display:block}
-.tall{height:900px}
 @media (hover:none){
-  .hover-card:hover,.skill-card:hover{transform:none}
+  .hover-card:hover{transform:none}
   .btn:hover{transform:none}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .guides.draw i,.load-bar i,.word,.glitch,.spin-badge,.scroll-hint span,.st,.track,.hang-card .swing,.flip-in,.skill-stagger,.blink{animation:none!important}
-  .word,.st,.skill-stagger{opacity:1;transform:none;filter:none}
+  .load-bar i,.word,.glitch,.track,.hang-card .swing,.blink{animation:none!important}
+  .word{opacity:1;transform:none;filter:none}
   .bio p{filter:none;opacity:1}
   #particles{display:none}
-  .col-wipe,.pixel-wipe{display:none}
-  .menu-shell,.detail,.detail-body,.guest-form,.fade-in{transition:none}
+  .col-wipe{display:none}
+  .menu-shell,.guest-form,.fade-in{transition:none}
 }
 
 @view-transition{navigation:auto}
@@ -174,11 +139,8 @@ body.menu-open .menu-shell{transform:scale(.92);opacity:.55;filter:blur(3px) sat
 .scroll-progress{position:fixed;inset:0 auto auto 0;height:3px;width:100%;background:var(--accent);transform-origin:left;transform:scaleX(0);z-index:50}
 @supports (animation-timeline:scroll()){
   .scroll-progress{animation:scrollProgress linear both;animation-timeline:scroll(root block)}
-  .back-top{display:block;opacity:0;pointer-events:none;translate:0 12px;animation:backTopIn linear both;animation-timeline:scroll(root block);animation-range:600px 720px}
-  .back-top.show{opacity:1;pointer-events:auto;translate:0 0}
 }
 @keyframes scrollProgress{to{transform:scaleX(1)}}
-@keyframes backTopIn{to{opacity:1;pointer-events:auto;translate:0 0}}
 dialog.modal-card{border:1px solid var(--border);color:var(--fg);margin:auto;transition:opacity .45s ease,transform .5s var(--spring),filter .45s ease,overlay .45s ease,display .45s ease;transition-behavior:allow-discrete}
 dialog.modal-card::backdrop{background:rgba(20,38,76,.22);backdrop-filter:blur(8px);transition:opacity .3s ease,overlay .3s ease,display .3s ease;transition-behavior:allow-discrete}
 @starting-style{

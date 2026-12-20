@@ -1,12 +1,12 @@
 ---
 name: motion-pro
 description: >
-  General-purpose web motion system with 30 runnable
+  General-purpose web motion system with 16 runnable
   samples and reusable CSS and JavaScript modules. Use when building,
   fixing, copying, or extending polished web motion:
   greeting preloader, column wipe, menu morph, hero blur stagger, hanging
   cards, FLIP morphs, liquid glass,
-  marquee, terminal, pixel wipe, and cursor reticle.
+  marquee, terminal, and cursor reticle.
 ---
 
 # Motion Pro
@@ -17,10 +17,10 @@ shared implementation lives under `src/`.
 
 ## Start here
 
-1. Open https://abixel-stars.github.io/Motion-pro/ or `index.html` to run all 30 samples.
+1. Open https://abixel-stars.github.io/Motion-pro/ or `index.html` to run all 16 samples.
 2. Copy `src/motion.css` for tokens, keyframes, materials, and demo surfaces.
-3. Load `src/motion.js` for preloader, wipes, menu morph, particles,
-   reticle, and back-to-top helpers.
+3. Load `src/motion.js` for preloader, column wipe, menu morph, particles,
+   and reticle helpers.
 4. Load `src/hanging.js` for the rope layout, inertia, pendulum, and hover
    spring.
 5. Load `src/flip.js` for shared-element clone flights.
@@ -28,7 +28,7 @@ shared implementation lives under `src/`.
 ## Motion rules
 
 - One easing carries almost everything: `cubic-bezier(.22,1,.36,1)`.
-- Animate `transform`, `opacity`, and `filter: blur()` first. The guestbook
+- Animate `transform`, `opacity`, and `filter: blur()` first. The form
   reveal is the one deliberate layout animation.
 - Blur is the signature. Elements arrive blurred, shifted down 12 to 18 px,
   then sharpen.
@@ -50,55 +50,46 @@ will not run.
 
 Covered behavior includes instant route and theme swaps, skipped preloader,
 disabled particles and loops, visible hero words, unshrunk menu page,
-instant rope position, no FLIP flight, no reticle, and
-instant back-to-top.
+instant rope position, no FLIP flight, and no reticle.
 
 ## Inventory
 
 | # | Motion | Group | Sample |
 |---|---|---|---|
-| 01 | Guide Lines Draw | Entrances | [Demo](examples/01-guide-lines/index.html) |
-| 02 | Pixel Particles Drift | Ambient | [Demo](examples/02-pixel-particles/index.html) |
-| 03 | Greeting Preloader | Entrances | [Demo](examples/03-greeting-preloader/index.html) |
-| 04 | Nav Drop-In | Entrances | [Demo](examples/04-nav-drop-in/index.html) |
-| 05 | Hero Word Blur Stagger | Entrances | [Demo](examples/05-hero-word-blur/index.html) |
-| 06 | Hero Glitch | Ambient | [Demo](examples/06-hero-glitch/index.html) |
-| 07 | Spin Badge | Ambient | [Demo](examples/07-spin-badge/index.html) |
-| 08 | Scroll Hint Bob | Ambient | [Demo](examples/08-scroll-hint/index.html) |
-| 09 | Page Stagger | Entrances | [Demo](examples/09-page-stagger/index.html) |
-| 10 | Bio Blur Clear | Entrances | [Demo](examples/10-bio-blur-clear/index.html) |
-| 11 | Column Wipe | Transitions | [Demo](examples/11-column-wipe/index.html) |
-| 12 | Theme Pixel Wipe | Transitions | [Demo](examples/12-theme-pixel-wipe/index.html) |
-| 13 | Liquid Glass | Materials | [Demo](examples/13-liquid-glass/index.html) |
-| 14 | Menu Morph | Transitions | [Demo](examples/14-menu-morph/index.html) |
-| 15 | Marquee Dual Row | Ambient | [Demo](examples/15-marquee/index.html) |
-| 16 | Card and Button Hovers | Micro-interactions | [Demo](examples/16-card-button-hovers/index.html) |
-| 17 | Hanging Rope 3D Layout | Hanging cards | [Demo](examples/17-hanging-rope-layout/index.html) |
-| 18 | Rope Inertia and Wrap Loop | Hanging cards | [Demo](examples/18-rope-inertia-wrap/index.html) |
-| 19 | Pendulum and Idle Sway | Hanging cards | [Demo](examples/19-pendulum-sway/index.html) |
-| 20 | Card Hover Spring and Info Swap | Hanging cards | [Demo](examples/20-card-hover-info-swap/index.html) |
-| 21 | View Toggle Slide | Micro-interactions | [Demo](examples/21-view-toggle/index.html) |
-| 22 | FLIP Morph Hang to Grid | Hanging cards | [Demo](examples/22-flip-hang-grid/index.html) |
-| 23 | Grid Flip-In Stagger | Entrances | [Demo](examples/23-grid-flip-in/index.html) |
-| 24 | Project Detail Morph | Transitions | [Demo](examples/24-project-detail-morph/index.html) |
-| 25 | Modal Rise | Transitions | [Demo](examples/25-modal-rise/index.html) |
-| 26 | Guestbook Form Reveal | Micro-interactions | [Demo](examples/26-guestbook-reveal/index.html) |
-| 27 | Skill Card Stagger | Entrances | [Demo](examples/27-skill-card-stagger/index.html) |
-| 28 | Terminal Open and Blink | Micro-interactions | [Demo](examples/28-terminal-blink/index.html) |
-| 29 | Cursor Reticle Lag | Micro-interactions | [Demo](examples/29-cursor-reticle/index.html) |
-| 30 | Back to Top | Micro-interactions | [Demo](examples/30-back-to-top/index.html) |
+| 01 | Greeting Preloader | Entrances | [Demo](examples/01-greeting-preloader/index.html) |
+| 02 | Hero Word Blur Stagger | Entrances | [Demo](examples/02-hero-word-blur-stagger/index.html) |
+| 03 | Column Wipe | Transitions | [Demo](examples/03-column-wipe/index.html) |
+| 04 | Menu Morph | Transitions | [Demo](examples/04-menu-morph/index.html) |
+| 05 | Liquid Glass | Materials | [Demo](examples/05-liquid-glass/index.html) |
+| 06 | Pixel Particles Drift | Ambient | [Demo](examples/06-pixel-particles/index.html) |
+| 07 | Hero Glitch | Ambient | [Demo](examples/07-hero-glitch/index.html) |
+| 08 | Marquee Dual Row | Ambient | [Demo](examples/08-marquee/index.html) |
+| 09 | Hanging Cards | Hanging cards | [Demo](examples/09-hanging-cards/index.html) |
+| 10 | FLIP Morph | Transitions | [Demo](examples/10-flip-morph/index.html) |
+| 11 | Card and Button Hovers | Micro-interactions | [Demo](examples/11-card-button-hovers/index.html) |
+| 12 | View Toggle Slide | Micro-interactions | [Demo](examples/12-view-toggle/index.html) |
+| 13 | Form Reveal | Micro-interactions | [Demo](examples/13-form-reveal/index.html) |
+| 14 | Dialog Rise | Transitions | [Demo](examples/14-dialog-rise/index.html) |
+| 15 | Terminal Open and Blink | Micro-interactions | [Demo](examples/15-terminal-blink/index.html) |
+| 16 | Cursor Reticle Lag | Micro-interactions | [Demo](examples/16-cursor-reticle/index.html) |
+
+## Deduplication
+
+Similar motions were merged and only the best sample of each kind is kept:
+one entrance stagger, one wipe, one FLIP morph, one hanging-cards system,
+one ambient strip loop. Do not re-add per-surface variants of the same motion;
+change target, stagger step, or timing on the kept sample instead.
 
 ## Exact values to preserve
 
 - Preloader: Halo 900 ms, 18 greetings every 120 ms, finish 300 ms after
   returning to Halo, safety cap 5200 ms.
 - Column wipe: 5 columns, .42 s per phase, 42 ms stagger, swap at 600 ms.
-- Theme pixel wipe: 14 by 9 grid, diagonal delay up to 380 ms, flip at
   460 ms, clear at 1350 ms.
 - Menu morph: 580 ms open, 520 ms close, page scale .92 with blur 3 px.
 - Hanging cards: perspective 1000 px, depth step 210 px, peg at 8 percent,
   pendulum spring k 29.8 and c 2.0, hover spring k 28 and c 5.3.
-- FLIP: 560 ms hang to grid, 520 ms detail morph, safety cleanup at
+- FLIP: 560 ms shared-element flight, safety cleanup at
   duration plus delay plus 150 ms.
 
 ## Verification
@@ -111,7 +102,7 @@ A server probe alone is not proof.
 
 Samples prefer native platform APIs, checked against Modern Web Guidance:
 cross-document and same-document View Transitions with a FLIP fallback,
-scroll-driven animations for progress and back-to-top, native dialog with
+scroll-driven animations for progress, native dialog with
 light dismiss plus starting-style entry and exit, color-scheme with
 light-dark tokens, container queries, and reduced-motion gates on every
 non-essential motion.
