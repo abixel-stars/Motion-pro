@@ -63,6 +63,20 @@ transitions. One FLIP morph covers grid and detail flights. Hanging cards are
 one complete sample instead of four partial ones. Trivial loops and utilities
 (spin badge, scroll hint, guide lines, back-to-top) were removed.
 
+## Source modules
+
+- `src/motion.css`: design tokens, keyframes, liquid glass, hanging-card
+  surfaces, dialog entry, scroll progress, and reduced-motion rules.
+- `src/motion.js`: greeting preloader, word stagger, column wipe, menu
+  morph, pixel particles, and cursor reticle helpers.
+- `src/hanging.js`: hanging-card physics only, rope geometry, inertia,
+  wrap loop, pendulum, and hover spring.
+- `src/flip.js`: shared-element clone flights used as the FLIP fallback
+  when View Transitions are unavailable.
+
+Each sample is visually distinct, carries its own specification chips
+(trigger, timing, key value), and runs standalone from its folder.
+
 ## Principles
 
 1. One spring easing carries entrances, morphs, and hovers.

@@ -73,6 +73,16 @@ instant rope position, no FLIP flight, and no reticle.
 | 15 | Terminal Open and Blink | Micro-interactions | [Demo](examples/15-terminal-blink/index.html) |
 | 16 | Cursor Reticle Lag | Micro-interactions | [Demo](examples/16-cursor-reticle/index.html) |
 
+## Source modules
+
+- `src/motion.css`: tokens, keyframes, materials, surfaces, reduced motion.
+- `src/motion.js`: preloader, stagger, wipe, menu morph, particles, reticle.
+- `src/hanging.js`: rope geometry, inertia, wrap, pendulum, hover spring.
+- `src/flip.js`: clone flights, the FLIP fallback for View Transitions.
+
+Load only the modules a sample needs. Every sample is visually distinct
+and carries specification chips for trigger, timing, and key values.
+
 ## Deduplication
 
 Similar motions were merged and only the best sample of each kind is kept:

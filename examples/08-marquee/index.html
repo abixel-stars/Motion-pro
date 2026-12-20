@@ -18,9 +18,11 @@
   <section class="stage" aria-label="Marquee Dual Row demo">
 <div class="marquee"><div class="mrow"><div class="track"><span>Web Development</span><span>AI Learning</span><span>Three.js</span><span>Motion</span><span>Web Development</span><span>AI Learning</span><span>Three.js</span><span>Motion</span></div></div><div class="mrow rev"><div class="track"><span>Node.js</span><span>Vite</span><span>Blender</span><span>Deploy</span><span>Node.js</span><span>Vite</span><span>Blender</span><span>Deploy</span></div></div></div>
   </section>
-  <div class="controls"></div>
+  <div class="spec" aria-label="Motion specification"><span>Ambient loop</span><span>38 s linear</span><span>Pause on hover</span></div>
+  <div class="controls"><button class="btn" id="pause" aria-pressed="false">Pause marquee</button></div>
 </main>
 <script src="../../src/motion.js"></script>
 
+<script>var m=document.querySelector(".marquee"),b=document.getElementById("pause");b.onclick=function(){var p=m.classList.toggle("paused");b.setAttribute("aria-pressed",p);b.textContent=p?"Resume marquee":"Pause marquee"};</script>
 </body>
 </html>

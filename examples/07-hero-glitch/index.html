@@ -16,11 +16,13 @@
     <p><a href="../../index.html">Back to all samples</a></p>
   </header>
   <section class="stage" aria-label="Hero Glitch demo">
-<h2 class="glitch" style="font-size:clamp(3rem,10vw,6.5rem);line-height:.92;letter-spacing:-.06em;margin:60px 0">Muhamad Abi<br>Sabillah</h2>
+<h2 class="glitch" style="font-size:clamp(3rem,10vw,6.5rem);line-height:.92;letter-spacing:-.06em;margin:60px 0">Motion<br>Pro</h2>
   </section>
-  <div class="controls"></div>
+  <div class="spec" aria-label="Motion specification"><span>Ambient loop</span><span>2.4 s cycle</span><span>Two split frames</span></div>
+  <div class="controls"><button class="btn" id="replay">Replay glitch</button></div>
 </main>
 <script src="../../src/motion.js"></script>
 
+<script>document.getElementById("replay").onclick=function(){MotionPro.restart(document.querySelector(".glitch"))};</script>
 </body>
 </html>
