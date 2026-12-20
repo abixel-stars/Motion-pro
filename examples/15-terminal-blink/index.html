@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>15 Terminal Open and Blink | Motion Pro</title>
-<link rel="stylesheet" href="../../src/motion.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main class="demo">
@@ -21,7 +21,7 @@
   <div class="spec" aria-label="Motion specification"><span>Loop</span><span>1.06 s step-end</span><span>Scale-in once</span></div>
   <div class="controls"><button class="btn" id="replay">Replay terminal</button></div>
 </main>
-<script src="../../src/motion.js"></script>
+<script src="animation.js"></script>
 <script>
 document.getElementById("replay").onclick=function(){MotionPro.restart(document.getElementById("terminal"))};
 </script>

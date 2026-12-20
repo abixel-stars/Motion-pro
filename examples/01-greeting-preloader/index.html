@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>01 Greeting Preloader | Motion Pro</title>
-<link rel="stylesheet" href="../../src/motion.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main class="demo">
@@ -21,7 +21,7 @@
   <div class="spec" aria-label="Motion specification"><span>Trigger: first load</span><span>Halo 900 ms</span><span>120 ms hard cuts</span></div>
   <div class="controls"><button class="btn" id="replay">Replay preloader</button></div>
 </main>
-<script src="../../src/motion.js"></script>
+<script src="animation.js"></script>
 <script>
 function run(){var p=document.getElementById("preloader");p.classList.remove("done");document.body.classList.add("preloading");MotionPro.preloader(p,document.getElementById("halo"),["Hello","Bonjour","Hola","Ciao","Ola","Hej","Namaste","Yassou","Servus","Tere","Hoi","Witaj","Kia ora","Welcome","Marhaba","Moi","Gruezi","Guten Tag"])}document.getElementById("replay").onclick=run;run();
 </script>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>04 Menu Morph | Motion Pro</title>
-<link rel="stylesheet" href="../../src/motion.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main class="demo">
@@ -21,7 +21,7 @@
   <div class="spec" aria-label="Motion specification"><span>Trigger: menu tap</span><span>580 ms open</span><span>Page scale .92</span></div>
   <div class="controls"></div>
 </main>
-<script src="../../src/motion.js"></script>
+<script src="animation.js"></script>
 <script>
 var menu=document.getElementById("menu"),nav=document.getElementById("nav");document.getElementById("open").onclick=function(){menu.hidden=false;document.body.classList.add("menu-open");requestAnimationFrame(function(){menu.classList.add("shown");MotionPro.menuMorph(menu,nav,true)})};document.getElementById("close").onclick=function(){MotionPro.menuMorph(menu,nav,false);menu.classList.remove("shown");document.body.classList.remove("menu-open");setTimeout(function(){menu.hidden=true},520)};
 </script>

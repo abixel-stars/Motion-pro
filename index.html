@@ -5,16 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Motion Pro Samples</title>
-<link rel="stylesheet" href="src/motion.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="scroll-progress" aria-hidden="true"></div>
+<nav class="host-nav liquid"><strong>Motion<span class="dot">.</span>Pro</strong><span class="eyebrow">16 motions</span><button class="btn" id="theme">Toggle theme</button></nav>
 <main class="demo" style="max-width:1180px">
-  <header class="demo-head">
-    <p class="eyebrow">Motion Pro</p>
-    <h1>16 motion samples.</h1>
-    <p>Deduplicated: similar motions were merged and only the best sample of each kind is kept. Open any card to run the motion in isolation.</p>
-    <div class="controls"><button class="btn" id="theme">Toggle theme</button><a class="btn secondary" href="README.md" style="text-decoration:none">Read the guide</a></div>
+  <header class="demo-head host-hero">
+    <p class="eyebrow">General web motion skill</p>
+    <h1>Motion<br><em>Pro</em> samples.</h1>
+    <p>Sixteen distinct motions, deduplicated and remade. Every folder is self-contained with its own animation code. Open any card to run it.</p>
+    <div class="host-strip"><span>Navy / white</span><span>Royal blue</span><span>Liquid glass</span><span>Reduced motion</span></div>
   </header>
   <section style="margin-top:42px"><h2>Entrances</h2><div class="grid"><a class="card hover-card" href="examples/01-greeting-preloader/index.html" style="text-decoration:none"><p class="eyebrow">01</p><h2>Greeting Preloader</h2><p>Halo is held first, greetings hard-cut every 120 ms, then the overlay shrinks and blurs out.</p></a>
 <a class="card hover-card" href="examples/02-hero-word-blur-stagger/index.html" style="text-decoration:none"><p class="eyebrow">02</p><h2>Hero Word Blur Stagger</h2><p>The signature entrance: words rise and sharpen from blur with a 70 ms stagger. Reuse for nav, page, bio, grid, and card entrances by changing the target and stagger step.</p></a></div></section><section style="margin-top:42px"><h2>Transitions</h2><div class="grid"><a class="card hover-card" href="examples/03-column-wipe/index.html" style="text-decoration:none"><p class="eyebrow">03</p><h2>Column Wipe</h2><p>Five columns cover left to right, content swaps under cover, then reveal runs right to left. The one wipe to reuse for route and theme changes.</p></a>
@@ -28,8 +29,6 @@
 <a class="card hover-card" href="examples/15-terminal-blink/index.html" style="text-decoration:none"><p class="eyebrow">15</p><h2>Terminal Open and Blink</h2><p>The terminal scales in once and the block cursor blinks with step-end timing.</p></a>
 <a class="card hover-card" href="examples/16-cursor-reticle/index.html" style="text-decoration:none"><p class="eyebrow">16</p><h2>Cursor Reticle Lag</h2><p>Corner brackets lag behind the pointer and expand magnetically over interactive elements.</p></a></div></section>
 </main>
-<script>
-document.getElementById("theme").onclick=function(){var root=document.documentElement;var dark=root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;root.dataset.theme=dark?"light":"dark"};
-</script>
+<script src="animation.js"></script>
 </body>
 </html>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>02 Hero Word Blur Stagger | Motion Pro</title>
-<link rel="stylesheet" href="../../src/motion.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main class="demo">
@@ -21,7 +21,7 @@
   <div class="spec" aria-label="Motion specification"><span>Trigger: entrance</span><span>70 ms stagger</span><span>Blur 12 px to 0</span></div>
   <div class="controls"><button class="btn" id="replay">Replay</button></div>
 </main>
-<script src="../../src/motion.js"></script>
+<script src="animation.js"></script>
 <script>
 function run(){MotionPro.staggerWords(document.querySelector(".stage"),180)}document.getElementById("replay").onclick=run;run();
 </script>

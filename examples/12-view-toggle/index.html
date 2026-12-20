@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>12 View Toggle Slide | Motion Pro</title>
-<link rel="stylesheet" href="../../src/motion.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main class="demo">
@@ -21,7 +21,7 @@
   <div class="spec" aria-label="Motion specification"><span>Trigger: tap</span><span>Sliding pill</span><span>aria-pressed</span></div>
   <div class="controls"></div>
 </main>
-<script src="../../src/motion.js"></script>
+<script src="animation.js"></script>
 <script>
 var toggle=document.getElementById("toggle");function setMode(grid){toggle.classList.toggle("grid",grid);document.getElementById("hangBtn").classList.toggle("active",!grid);document.getElementById("gridBtn").classList.toggle("active",grid);document.getElementById("mode").textContent=grid?"Grid":"Gantung"}document.getElementById("hangBtn").onclick=function(){setMode(false)};document.getElementById("gridBtn").onclick=function(){setMode(true)};
 </script>

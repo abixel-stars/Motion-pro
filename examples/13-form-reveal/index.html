@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>13 Form Reveal | Motion Pro</title>
-<link rel="stylesheet" href="../../src/motion.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main class="demo">
@@ -21,7 +21,7 @@
   <div class="spec" aria-label="Motion specification"><span>Trigger: start button</span><span>Focus first field</span><span>Layout reveal</span></div>
   <div class="controls"></div>
 </main>
-<script src="../../src/motion.js"></script>
+<script src="animation.js"></script>
 <script>
 var form=document.getElementById("form"),start=document.getElementById("start");start.onclick=function(){form.classList.add("open");form.setAttribute("aria-hidden","false");start.setAttribute("aria-expanded","true");start.style.display="none";setTimeout(function(){document.getElementById("name").focus()},MotionPro.reduced?30:420)};form.onsubmit=function(event){event.preventDefault();alert("Saved in demo")};
 </script>

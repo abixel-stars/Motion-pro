@@ -1,0 +1,1 @@
+document.getElementById("theme").onclick=function(){var root=document.documentElement;var dark=root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;root.dataset.theme=dark?"light":"dark"};

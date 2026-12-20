@@ -1,11 +1,10 @@
 {
   "name": "motion-pro",
-  "version": "1.2.0",
+  "version": "2.0.0",
   "description": "Sixteen deduplicated runnable motion samples and reusable modules for general web projects.",
-  "main": "src/motion.js",
   "license": "MIT",
   "author": "abixel-stars",
   "scripts": {
-    "check": "node --check src/motion.js && node --check src/flip.js && node --check src/hanging.js"
+    "check": "for f in animation.js examples/*/animation.js; do node --check \"$f\" || exit 1; done"
   }
 }

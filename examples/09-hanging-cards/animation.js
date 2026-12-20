@@ -1,5 +1,11 @@
 (function (global) {
   "use strict";
+  var SPRING = "cubic-bezier(.22,1,.36,1)";
+  var reduced = global.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  global.MotionPro = { SPRING: SPRING, reduced: reduced };
+})(window);
+(function (global) {
+  "use strict";
   var reduced = global.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function clamp(value, min, max) { return Math.max(min, Math.min(max, value)); }
   function wrapDelta(value, count) {

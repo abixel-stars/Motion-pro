@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>08 Marquee Dual Row | Motion Pro</title>
-<link rel="stylesheet" href="../../src/motion.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main class="demo">
@@ -21,7 +21,6 @@
   <div class="spec" aria-label="Motion specification"><span>Ambient loop</span><span>38 s linear</span><span>Pause on hover</span></div>
   <div class="controls"><button class="btn" id="pause" aria-pressed="false">Pause marquee</button></div>
 </main>
-<script src="../../src/motion.js"></script>
 
 <script>var m=document.querySelector(".marquee"),b=document.getElementById("pause");b.onclick=function(){var p=m.classList.toggle("paused");b.setAttribute("aria-pressed",p);b.textContent=p?"Resume marquee":"Pause marquee"};</script>
 </body>

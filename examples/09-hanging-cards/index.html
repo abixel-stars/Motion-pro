@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>09 Hanging Cards | Motion Pro</title>
-<link rel="stylesheet" href="../../src/motion.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main class="demo">
@@ -25,8 +25,7 @@
   <div class="spec" aria-label="Motion specification"><span>Drag / wheel / keys</span><span>Pendulum spring</span><span>Hover rotateX 13.5 deg</span></div>
   <div class="controls"><button class="btn" id="prev">Previous</button><button class="btn" id="next">Next</button></div>
 </main>
-<script src="../../src/motion.js"></script>
-<script src="../../src/hanging.js"></script>
+<script src="animation.js"></script>
 <script>
 var names=["Alpha","Beta","Gamma","Delta","Epsilon"];var hang=MotionProHanging.createHanging(document.getElementById("hang"),Array.from(document.querySelectorAll(".hang-card")),{onFocus:function(i){var info=document.getElementById("info");document.getElementById("infoTitle").textContent=names[i];info.classList.remove("info-swap");void info.offsetWidth;info.classList.add("info-swap")}});document.getElementById("next").onclick=hang.next;document.getElementById("prev").onclick=hang.previous;
 </script>

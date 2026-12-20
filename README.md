@@ -1,7 +1,7 @@
 # Motion Pro
 
 A general-purpose web motion system, packaged as 16
-runnable samples plus reusable CSS and JavaScript modules.
+runnable self-contained motion folders.
 
 Live demo: https://abixel-stars.github.io/Motion-pro/
 
@@ -11,28 +11,20 @@ dependency are required.
 ## What is inside
 
 - `examples/` contains one runnable demo per motion.
-- `src/motion.css` contains design tokens, keyframes, liquid glass, hanging
-  card surfaces and reduced-motion rules.
-- `src/motion.js` contains the preloader, column wipe, menu morph, particles,
-  and cursor reticle helpers.
-- `src/hanging.js` contains the 3D rope layout, inertia, wrap loop,
-  pendulum, idle sway hooks, and hover spring.
-- `src/flip.js` contains shared-element clone flights for grid and detail
-  morphs.
+- Every motion folder is self-contained: `index.html`, `style.css`, and
+  `animation.js` with only that motion code. There is no shared `src/`.
+
 - `SKILL.md` is the agent entry point with rules, exact values, and the full
   inventory.
 
 ## Quick start
 
 ```html
-<link rel="stylesheet" href="src/motion.css">
-<script src="src/motion.js"></script>
-<script src="src/flip.js"></script>
-<script src="src/hanging.js"></script>
+<link rel="stylesheet" href="style.css">
+<script src="animation.js"></script>
 ```
 
-Use only the modules a page needs. The samples show the smallest working
-markup for each motion.
+Copy one motion folder into a project and it runs as-is.
 
 ## Motion index
 
@@ -63,19 +55,19 @@ transitions. One FLIP morph covers grid and detail flights. Hanging cards are
 one complete sample instead of four partial ones. Trivial loops and utilities
 (spin badge, scroll hint, guide lines, back-to-top) were removed.
 
-## Source modules
+## Folder structure
 
-- `src/motion.css`: design tokens, keyframes, liquid glass, hanging-card
-  surfaces, dialog entry, scroll progress, and reduced-motion rules.
-- `src/motion.js`: greeting preloader, word stagger, column wipe, menu
-  morph, pixel particles, and cursor reticle helpers.
-- `src/hanging.js`: hanging-card physics only, rope geometry, inertia,
-  wrap loop, pendulum, and hover spring.
-- `src/flip.js`: shared-element clone flights used as the FLIP fallback
-  when View Transitions are unavailable.
+No shared `src/` folder. Each motion owns its folder:
 
-Each sample is visually distinct, carries its own specification chips
-(trigger, timing, key value), and runs standalone from its folder.
+```
+examples/09-hanging-cards/
+  index.html      demo markup
+  style.css       only this motion styles plus base tokens
+  animation.js    only this motion code
+```
+
+Copy one folder and it runs standalone. The root `index.html`, `style.css`,
+and `animation.js` are only the demo host.
 
 ## Principles
 

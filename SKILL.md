@@ -13,17 +13,13 @@ description: >
 
 This package is a general-purpose web motion system. It is not a
 note file. Every motion has a runnable sample under `examples/`, and the
-shared implementation lives under `src/`.
+each motion folder carries its own code.
 
 ## Start here
 
-1. Open https://abixel-stars.github.io/Motion-pro/ or `index.html` to run all 16 samples.
-2. Copy `src/motion.css` for tokens, keyframes, materials, and demo surfaces.
-3. Load `src/motion.js` for preloader, column wipe, menu morph, particles,
-   and reticle helpers.
-4. Load `src/hanging.js` for the rope layout, inertia, pendulum, and hover
-   spring.
-5. Load `src/flip.js` for shared-element clone flights.
+1. Open https://abixel-stars.github.io/Motion-pro/ or `index.html`.
+2. Pick one motion folder under `examples/`.
+3. Copy that folder. Its `style.css` and `animation.js` are self-contained.
 
 ## Motion rules
 
@@ -73,15 +69,19 @@ instant rope position, no FLIP flight, and no reticle.
 | 15 | Terminal Open and Blink | Micro-interactions | [Demo](examples/15-terminal-blink/index.html) |
 | 16 | Cursor Reticle Lag | Micro-interactions | [Demo](examples/16-cursor-reticle/index.html) |
 
-## Source modules
+## Folder structure
 
-- `src/motion.css`: tokens, keyframes, materials, surfaces, reduced motion.
-- `src/motion.js`: preloader, stagger, wipe, menu morph, particles, reticle.
-- `src/hanging.js`: rope geometry, inertia, wrap, pendulum, hover spring.
-- `src/flip.js`: clone flights, the FLIP fallback for View Transitions.
+No shared `src/` folder. Each motion owns its folder:
 
-Load only the modules a sample needs. Every sample is visually distinct
-and carries specification chips for trigger, timing, and key values.
+```
+examples/09-hanging-cards/
+  index.html      demo markup
+  style.css       only this motion styles plus base tokens
+  animation.js    only this motion code
+```
+
+Copy one folder and it runs standalone. The root `index.html`, `style.css`,
+and `animation.js` are only the demo host.
 
 ## Deduplication
 
