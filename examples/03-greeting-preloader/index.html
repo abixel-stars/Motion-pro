@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>03 Greeting Preloader | Portfolio Motion</title>
+<title>03 Greeting Preloader | Motion Pro</title>
 <link rel="stylesheet" href="../../src/motion.css">
 </head>
 <body>
@@ -15,13 +15,13 @@
     <p><a href="../../index.html">Back to all samples</a></p>
   </header>
   <section class="stage" aria-label="Greeting Preloader demo">
-<div class="preloader" id="preloader"><div><div class="halo-wrap"><span class="black-square"></span><span class="halo" id="halo">Halo</span></div><div class="load-bar"><i></i><i></i><i></i><i></i><i></i></div></div></div><h2>Portfolio ready</h2><p>Content sits under the preloader until the sequence finishes.</p>
+<div class="preloader" id="preloader"><div><div class="halo-wrap"><span class="black-square"></span><span class="halo" id="halo">Halo</span></div><div class="load-bar"><i></i><i></i><i></i><i></i><i></i></div></div></div><h2>Page ready</h2><p>Content sits under the preloader until the sequence finishes.</p>
   </section>
   <div class="controls"><button class="btn" id="replay">Replay preloader</button></div>
 </main>
 <script src="../../src/motion.js"></script>
 <script>
-function run(){var p=document.getElementById("preloader");p.classList.remove("done");document.body.classList.add("preloading");PortfolioMotion.preloader(p,document.getElementById("halo"),["Hello","Bonjour","Hola","Ciao","Ola","Hej","Namaste","Yassou","Servus","Tere","Hoi","Witaj","Kia ora","Welcome","Marhaba","Moi","Gruezi","Guten Tag"])}document.getElementById("replay").onclick=run;run();
+function run(){var p=document.getElementById("preloader");p.classList.remove("done");document.body.classList.add("preloading");MotionPro.preloader(p,document.getElementById("halo"),["Hello","Bonjour","Hola","Ciao","Ola","Hej","Namaste","Yassou","Servus","Tere","Hoi","Witaj","Kia ora","Welcome","Marhaba","Moi","Gruezi","Guten Tag"])}document.getElementById("replay").onclick=run;run();
 </script>
 </body>
 </html>

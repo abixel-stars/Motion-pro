@@ -1,6 +1,6 @@
-# Portfolio Motion
+# Motion Pro
 
-The complete motion system of the portfolio-abi website, packaged as 30
+A general-purpose web motion system, packaged as 30
 runnable samples plus reusable CSS and JavaScript modules.
 
 Open `index.html` in a browser to run every sample. No build step and no

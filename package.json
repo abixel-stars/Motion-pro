@@ -1,7 +1,7 @@
 {
-  "name": "portfolio-motion",
+  "name": "motion-pro",
   "version": "1.0.0",
-  "description": "Thirty-five runnable motion samples and reusable modules from the portfolio-abi website.",
+  "description": "Thirty runnable motion samples and reusable modules for general web projects.",
   "main": "src/motion.js",
   "license": "MIT",
   "author": "abixel-stars",

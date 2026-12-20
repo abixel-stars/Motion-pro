@@ -136,7 +136,7 @@
       global.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
     });
   }
-  global.PortfolioMotion = {
+  global.MotionPro = {
     SPRING: SPRING,
     reduced: reduced,
     clamp: clamp,

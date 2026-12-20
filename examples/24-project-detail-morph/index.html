@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>24 Project Detail Morph | Portfolio Motion</title>
+<title>24 Project Detail Morph | Motion Pro</title>
 <link rel="stylesheet" href="../../src/motion.css">
 </head>
 <body>
@@ -22,7 +22,7 @@
 <script src="../../src/motion.js"></script>
 <script src="../../src/flip.js"></script>
 <script>
-var stage=document.getElementById("detailStage"),source=document.getElementById("source"),detail=document.getElementById("detail"),hero=document.getElementById("hero");source.onclick=function(){var made=PortfolioFlip.makeClone(source,stage);detail.classList.add("open");hero.style.visibility="hidden";var rect=hero.getBoundingClientRect(),stageRect=stage.getBoundingClientRect();PortfolioFlip.flyClone(made.clone,made.rect,{left:rect.left-stageRect.left,top:rect.top-stageRect.top,width:rect.width,height:rect.height},520,0,function(){hero.style.visibility="";detail.classList.add("shown")},{rotFrom:2.5,rotTo:0})};document.getElementById("close").onclick=function(){detail.classList.remove("shown","open")};
+var stage=document.getElementById("detailStage"),source=document.getElementById("source"),detail=document.getElementById("detail"),hero=document.getElementById("hero");source.onclick=function(){var made=MotionProFlip.makeClone(source,stage);detail.classList.add("open");hero.style.visibility="hidden";var rect=hero.getBoundingClientRect(),stageRect=stage.getBoundingClientRect();MotionProFlip.flyClone(made.clone,made.rect,{left:rect.left-stageRect.left,top:rect.top-stageRect.top,width:rect.width,height:rect.height},520,0,function(){hero.style.visibility="";detail.classList.add("shown")},{rotFrom:2.5,rotTo:0})};document.getElementById("close").onclick=function(){detail.classList.remove("shown","open")};
 </script>
 </body>
 </html>

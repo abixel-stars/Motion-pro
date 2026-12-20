@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>20 Card Hover Spring and Info Swap | Portfolio Motion</title>
+<title>20 Card Hover Spring and Info Swap | Motion Pro</title>
 <link rel="stylesheet" href="../../src/motion.css">
 </head>
 <body>
@@ -26,7 +26,7 @@
 <script src="../../src/motion.js"></script>
 <script src="../../src/hanging.js"></script>
 <script>
-var names=["Living World","Puzzle Cam","Scope Hunter","my-girl","Valentine Day"];PortfolioHanging.createHanging(document.getElementById("hang"),Array.from(document.querySelectorAll(".hang-card")),{onFocus:function(i){var info=document.getElementById("info");document.getElementById("infoTitle").textContent=names[i];info.classList.remove("info-swap");void info.offsetWidth;info.classList.add("info-swap")}});
+var names=["Living World","Puzzle Cam","Scope Hunter","my-girl","Valentine Day"];MotionProHanging.createHanging(document.getElementById("hang"),Array.from(document.querySelectorAll(".hang-card")),{onFocus:function(i){var info=document.getElementById("info");document.getElementById("infoTitle").textContent=names[i];info.classList.remove("info-swap");void info.offsetWidth;info.classList.add("info-swap")}});
 </script>
 </body>
 </html>

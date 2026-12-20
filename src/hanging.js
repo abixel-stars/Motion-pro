@@ -118,5 +118,5 @@
       moved: function () { return moved; }
     };
   }
-  global.PortfolioHanging = { createHanging: createHanging, wrapDelta: wrapDelta };
+  global.MotionProHanging = { createHanging: createHanging, wrapDelta: wrapDelta };
 })(window);

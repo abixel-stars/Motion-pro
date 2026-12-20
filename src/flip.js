@@ -43,5 +43,5 @@
       rect: { left: rect.left - stageRect.left, top: rect.top - stageRect.top, width: rect.width, height: rect.height }
     };
   }
-  global.PortfolioFlip = { flyClone: flyClone, makeClone: makeClone };
+  global.MotionProFlip = { flyClone: flyClone, makeClone: makeClone };
 })(window);

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>14 Menu Morph | Portfolio Motion</title>
+<title>14 Menu Morph | Motion Pro</title>
 <link rel="stylesheet" href="../../src/motion.css">
 </head>
 <body>
@@ -21,7 +21,7 @@
 </main>
 <script src="../../src/motion.js"></script>
 <script>
-var menu=document.getElementById("menu"),nav=document.getElementById("nav");document.getElementById("open").onclick=function(){menu.hidden=false;document.body.classList.add("menu-open");requestAnimationFrame(function(){menu.classList.add("shown");PortfolioMotion.menuMorph(menu,nav,true)})};document.getElementById("close").onclick=function(){PortfolioMotion.menuMorph(menu,nav,false);menu.classList.remove("shown");document.body.classList.remove("menu-open");setTimeout(function(){menu.hidden=true},520)};
+var menu=document.getElementById("menu"),nav=document.getElementById("nav");document.getElementById("open").onclick=function(){menu.hidden=false;document.body.classList.add("menu-open");requestAnimationFrame(function(){menu.classList.add("shown");MotionPro.menuMorph(menu,nav,true)})};document.getElementById("close").onclick=function(){MotionPro.menuMorph(menu,nav,false);menu.classList.remove("shown");document.body.classList.remove("menu-open");setTimeout(function(){menu.hidden=true},520)};
 </script>
 </body>
 </html>

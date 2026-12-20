@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>22 FLIP Morph Hang to Grid | Portfolio Motion</title>
+<title>22 FLIP Morph Hang to Grid | Motion Pro</title>
 <link rel="stylesheet" href="../../src/motion.css">
 </head>
 <body>
@@ -22,7 +22,7 @@
 <script src="../../src/motion.js"></script>
 <script src="../../src/flip.js"></script>
 <script>
-var stage=document.getElementById("flipStage"),from=document.getElementById("fromGrid"),to=document.getElementById("toGrid"),grid=false;document.getElementById("morph").onclick=function(){var source=grid?to:from,target=grid?from:to;var flights=Array.from(source.children).map(function(slot,i){var made=PortfolioFlip.makeClone(slot,stage);return{made:made,target:target.children[i]}});source.hidden=true;target.hidden=false;flights.forEach(function(item){var rect=item.target.getBoundingClientRect(),stageRect=stage.getBoundingClientRect();item.target.style.visibility="hidden";PortfolioFlip.flyClone(item.made.clone,item.made.rect,{left:rect.left-stageRect.left,top:rect.top-stageRect.top,width:rect.width,height:rect.height},560,0,function(){item.target.style.visibility=""},{rotFrom:grid?0:3,rotTo:grid?3:0})});grid=!grid};
+var stage=document.getElementById("flipStage"),from=document.getElementById("fromGrid"),to=document.getElementById("toGrid"),grid=false;document.getElementById("morph").onclick=function(){var source=grid?to:from,target=grid?from:to;var flights=Array.from(source.children).map(function(slot,i){var made=MotionProFlip.makeClone(slot,stage);return{made:made,target:target.children[i]}});source.hidden=true;target.hidden=false;flights.forEach(function(item){var rect=item.target.getBoundingClientRect(),stageRect=stage.getBoundingClientRect();item.target.style.visibility="hidden";MotionProFlip.flyClone(item.made.clone,item.made.rect,{left:rect.left-stageRect.left,top:rect.top-stageRect.top,width:rect.width,height:rect.height},560,0,function(){item.target.style.visibility=""},{rotFrom:grid?0:3,rotTo:grid?3:0})});grid=!grid};
 </script>
 </body>
 </html>

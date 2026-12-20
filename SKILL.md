@@ -1,17 +1,17 @@
 ---
-name: portfolio-motion
+name: motion-pro
 description: >
-  Complete motion system of the portfolio-abi website with 30 runnable
+  General-purpose web motion system with 30 runnable
   samples and reusable CSS and JavaScript modules. Use when building,
-  fixing, copying, or extending motion that should move like the portfolio:
+  fixing, copying, or extending polished web motion:
   greeting preloader, column wipe, menu morph, hero blur stagger, hanging
-  project cards, FLIP morphs, liquid glass,
+  cards, FLIP morphs, liquid glass,
   marquee, terminal, pixel wipe, and cursor reticle.
 ---
 
-# Portfolio Motion
+# Motion Pro
 
-This package is the motion system of the portfolio-abi website. It is not a
+This package is a general-purpose web motion system. It is not a
 note file. Every motion has a runnable sample under `examples/`, and the
 shared implementation lives under `src/`.
 
